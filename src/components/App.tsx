@@ -28,7 +28,6 @@ interface Props {
 interface Selection { a: number; b: number }
 // Sürüm bilgi kutusu: id = 'chart:i' | 'trade:i' | 'banner'; x/y viewport (fixed) konumu.
 interface VerPop { id: string; x: number; y: number }
-interface LightboxState { i: number }
 
 interface State {
   tf: string;
@@ -42,7 +41,6 @@ interface State {
   faqOpen: number | null;
   calcAmount: string; calcDate: string; calcMonthly: string;
   perfLoaded: boolean; perfStart: string | null; perfEnd: string | null;
-  lb: LightboxState | null;
   refModal: boolean; refPlatform: 'binance' | 'bybit';
   refRefNick: string; refRefID: string; refNewNick: string; refEmail: string;
   refSubmitting: boolean; refDone: boolean; refErr: string;
@@ -112,7 +110,6 @@ export default class App extends React.Component<Props, State> {
       faqOpen: 0,
       calcAmount: '500', calcMonthly: '0', calcDate: this.isoDate(this.allEnds[1].t - 5 * 365 * 864e5),
       perfLoaded: false, perfStart: null, perfEnd: null,
-      lb: null,
       refModal: false, refPlatform: 'binance', refRefNick: '', refRefID: '', refNewNick: '', refEmail: '',
       refSubmitting: false, refDone: false, refErr: '',
       copied: false, pop: null,
@@ -167,14 +164,7 @@ export default class App extends React.Component<Props, State> {
   }
 
   onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') { if (this.state.pop) this.setState({ pop: null }); else if (this.state.lb) this.lbClose(); else if (this.state.refModal) this.closeRefModal(); else if (this.state.ctModal) this.closeCtModal(); }
-    else if (this.state.lb && e.key === 'ArrowLeft') this.lbPrev();
-    else if (this.state.lb && e.key === 'ArrowRight') this.lbNext();
-  };
-
-  // role="button" div'ler için Enter/Space ile tıklama.
-  onActivate = (fn: () => void) => (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); }
+    if (e.key === 'Escape') { if (this.state.pop) this.setState({ pop: null }); else if (this.state.refModal) this.closeRefModal(); else if (this.state.ctModal) this.closeCtModal(); }
   };
 
   // Son değer SSR HTML'inde hazır (SEO, JS'siz); burada yalnızca 0'dan sayarak oraya varılır.
@@ -235,10 +225,8 @@ export default class App extends React.Component<Props, State> {
   resetTrades = () => this.setState({ tFrom: this.tMin, tTo: this.tMax });
   toggleSort = () => this.setState({ tNewest: !this.state.tNewest });
   setFaq = (i: number) => this.setState({ faqOpen: this.state.faqOpen === i ? null : i });
-  openImg = (i: number) => this.setState({ lb: { i } });
 
   // Kurulum ekran görüntüleri yalnızca TR ve EN için var.
-  imgLang() { return this.lang === 'tr' ? 'tr' : 'en'; }
 
   bold(str: string) {
     return str.split(/\*\*(.*?)\*\*/g).map((s, i) =>
@@ -356,18 +344,6 @@ export default class App extends React.Component<Props, State> {
     }
   };
 
-  lbClose = () => this.setState({ lb: null });
-  lbStop = (e: React.SyntheticEvent) => { e.stopPropagation(); };
-  lbPrev = (e?: React.SyntheticEvent) => {
-    e && e.stopPropagation(); const lb = this.state.lb; if (!lb) return;
-    const n = (this.cfg && this.cfg.guideSteps) || 6;
-    this.setState({ lb: { i: (lb.i + n - 1) % n } });
-  };
-  lbNext = (e?: React.SyntheticEvent) => {
-    e && e.stopPropagation(); const lb = this.state.lb; if (!lb) return;
-    const n = (this.cfg && this.cfg.guideSteps) || 6;
-    this.setState({ lb: { i: (lb.i + 1) % n } });
-  };
 
   // ---- Bot sürümü geçişi (config.json › versions) ----
   vfmt(tpl: string, vars: Record<string, string>) { return (tpl || '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? ''); }
@@ -838,7 +814,6 @@ export default class App extends React.Component<Props, State> {
           {this.renderGuide()}
           {this.renderCta()}
         </div>
-        {this.renderLightbox()}
         {this.renderVerPop()}
         {this.renderReferralModal()}
         {this.renderContactModal()}
@@ -1309,10 +1284,11 @@ export default class App extends React.Component<Props, State> {
 
   renderGuide() {
     const t = this.t;
-    const step = (n: number) => `/assets/guide/step-${n}-${this.imgLang()}.jpeg`;
-    const stepWebp = (n: number) => `/assets/guide/step-${n}-${this.imgLang()}.webp`;
-    const stepAlt = (n: number) => `${t.gd_step_alt} ${n}`;
-    const nums = Array.from({ length: (this.cfg && this.cfg.guideSteps) || 6 }, (_, i) => i + 1);
+    const l = this.lang;
+    const videos = [
+      l === 'tr' ? 'Binance-hazirlik-tr' : `Binance-preparation-${l}`,
+      `ExecutorBTC-Binance-guide-${l}`,
+    ].map((n) => `/assets/guide/${n}`);
     return (
       <section id="guide" className="sec">
         <div className="sec-head">
@@ -1320,24 +1296,14 @@ export default class App extends React.Component<Props, State> {
           <h2 className="sec-title">{t.gd_title}</h2>
           <p className="sec-sub">{t.gd_sub}</p>
         </div>
-        {this.props.how}
-        <div style={sx(`display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap`)}>
-          <span className="caps-label">{t.gd_steps}</span>
-          <span style={sx(`font-size:12px;color:var(--text-mute)`)}>· {t.gd_zoom_hint}</span>
-        </div>
         <div className="snap-row">
-          {nums.map((n) => (
-            <div key={n} style={sx(`flex:none;width:184px;scroll-snap-align:start`)}>
-              <div role="button" tabIndex={0} onClick={() => this.openImg(n - 1)} onKeyDown={this.onActivate(() => this.openImg(n - 1))} className="lift" style={sx(`position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:#0d0d0d;box-shadow:var(--shadow);cursor:zoom-in`)}>
-                <picture style={sx(`display:block;width:100%;aspect-ratio:922/2049`)}>
-                  <source srcSet={stepWebp(n)} type="image/webp" />
-                  <img src={step(n)} alt={stepAlt(n)} loading="lazy" width={922} height={2049} style={sx(`width:100%;height:100%;object-fit:cover;object-position:top center;display:block`)} />
-                </picture>
-                <span style={sx(`position:absolute;top:10px;inset-inline-start:10px;width:27px;height:27px;border-radius:4px;background:var(--accent);color:var(--accent-contrast);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.35)`)}>{n}</span>
-              </div>
+          {videos.map((src) => (
+            <div key={src} style={sx(`flex:none;width:min(560px,86%);scroll-snap-align:start;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:#0d0d0d;box-shadow:var(--shadow)`)}>
+              <video src={src + '.mp4'} poster={src + '.jpg'} controls playsInline preload="none" aria-label={t.gd_steps} width={1920} height={1080} style={sx(`display:block;width:100%;height:auto;aspect-ratio:16/9`)} />
             </div>
           ))}
         </div>
+        <div style={sx(`margin-top:22px`)}>{this.props.how}</div>
 
         <button onClick={this.openRefModal} className="lift" style={sx(`display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:30px;padding:24px 26px;border-radius:6px;border:1px solid var(--border);background:color-mix(in srgb,var(--accent) 7%,var(--surface));box-shadow:var(--shadow);cursor:pointer;width:100%;text-align:start`)}>
           <span style={sx(`flex:none;width:54px;height:54px;border-radius:6px;background:color-mix(in srgb,var(--accent) 20%,transparent);display:grid;place-items:center;color:var(--accent)`)}>
@@ -1382,32 +1348,6 @@ export default class App extends React.Component<Props, State> {
           </div>
         </div>
       </section>
-    );
-  }
-
-  renderLightbox() {
-    const t = this.t;
-    const lb = this.state.lb;
-    if (!lb) return null;
-    const cfg = this.cfg || {};
-    const lbImg = `/assets/guide/step-${lb.i + 1}-${this.imgLang()}.jpeg`, lbImgWebp = `/assets/guide/step-${lb.i + 1}-${this.imgLang()}.webp`;
-    const lbCounter = `${lb.i + 1} / ${cfg.guideSteps || 6}`, lbCaption = t.gd_steps || '', lbAlt = `${t.gd_step_alt} ${lb.i + 1}`;
-    return (
-      <div onClick={this.lbClose} role="dialog" aria-modal="true" aria-label={lbCaption} className="overlay" style={sx(`z-index:200;background:rgba(0,0,0,.86)`)}>
-        <button onClick={this.lbClose} autoFocus aria-label={t.lb_close} className="lb-btn" style={sx(`top:16px;right:16px;width:42px;height:42px;border-radius:6px;font-size:18px`)}>✕</button>
-        <button onClick={this.lbPrev} aria-label={t.lb_prev} className="lb-btn lb-nav" style={sx(`left:12px`)}>‹</button>
-        <button onClick={this.lbNext} aria-label={t.lb_next} className="lb-btn lb-nav" style={sx(`right:12px`)}>›</button>
-        <div onClick={this.lbStop} style={sx(`display:flex;flex-direction:column;align-items:center;gap:14px;max-width:94vw`)}>
-          <picture>
-            <source srcSet={lbImgWebp} type="image/webp" />
-            <img src={lbImg} alt={lbAlt} width={922} height={2049} style={sx(`max-height:80vh;max-width:min(90vw,440px);width:auto;height:auto;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);display:block`)} />
-          </picture>
-          <div style={sx(`display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.85);font-family:var(--font-display);font-size:13px`)}>
-            <span style={sx(`font-weight:600`)}>{lbCaption}</span>
-            <span style={sx(`color:rgba(255,255,255,.5)`)}>{lbCounter}</span>
-          </div>
-        </div>
-      </div>
     );
   }
 
