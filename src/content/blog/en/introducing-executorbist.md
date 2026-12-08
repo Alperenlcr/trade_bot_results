@@ -41,4 +41,4 @@ No strategy is risk-free. Stocks can fall sharply in the short term, and losing 
 
 ## How to follow it
 
-If you'd like more details about ExecutorBIST or want to join the notification list for the monthly stock selections, [get in touch with us](/contact/). You can also see live results for ExecutorBTC, our Bitcoin strategy, on the [performance dashboard](/).
+If you'd like more details about ExecutorBIST or want to join the notification list for the monthly stock selections, [get in touch with us](/#contact).

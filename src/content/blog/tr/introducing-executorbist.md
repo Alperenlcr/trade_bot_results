@@ -41,4 +41,4 @@ Hiçbir strateji risksiz değildir. Hisse senetleri kısa vadede sert düşebili
 
 ## Nasıl takip edilir?
 
-ExecutorBIST hakkında detaylı bilgi almak veya aylık hisse seçimlerinin bildirim mekanizmasına katılmak isterseniz [bizimle iletişime geçin](/tr/iletisim/). Bitcoin tarafındaki stratejimiz ExecutorBTC'nin canlı sonuçlarını da [performans panelinde](/tr/) görebilirsiniz.
+ExecutorBIST hakkında detaylı bilgi almak veya aylık hisse seçimlerinin bildirim mekanizmasına katılmak isterseniz [bizimle iletişime geçin](/tr/#contact).

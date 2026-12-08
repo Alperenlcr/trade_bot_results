@@ -41,4 +41,4 @@ key: executorbist
 
 ## 如何关注？
 
-如果您想了解 ExecutorBIST 的更多信息，或希望加入每月选股的通知机制，请[联系我们](/zh/contact/)。您也可以在[业绩面板](/zh/)中查看我们的比特币策略 ExecutorBTC 的实时结果。
+如果您想了解 ExecutorBIST 的更多信息，或希望加入每月选股的通知机制，请[联系我们](/zh/#contact)
