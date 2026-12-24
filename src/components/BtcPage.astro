@@ -7,21 +7,21 @@ import { getPath, languages, useTranslations, type Lang } from '../i18n/utils';
 
 const { lang, version } = Astro.props as { lang: Lang; version?: string };
 const t = useTranslations(lang);
-const url = new URL(getPath('home', lang, version), Astro.site).href;
+const url = new URL(getPath('btc', lang, version), Astro.site).href;
 
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Executor Trading', url, inLanguage: languages[lang].hreflang },
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'Executor Trading',
+    name: 'ExecutorBTC',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Web',
-    description: t.meta.description,
+    description: t.btc.description,
   },
 ];
 ---
-<BaseLayout lang={lang} route="home" title={t.meta.title} description={t.meta.description} schema={schema} version={version} noindex={!!version}>
+<BaseLayout lang={lang} route="btc" title={t.btc.title} description={t.btc.description} schema={schema} version={version} noindex={!!version}>
   <App client:load locale={lang} initialData={loadSiteData(lang, version)}>
     <HowItWorks slot="how" lang={lang} />
   </App>

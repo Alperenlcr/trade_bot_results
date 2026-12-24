@@ -1,7 +1,75 @@
 {
   "meta": {
     "title": "Executor Trading — Şeffaf performans. Akıllı takip.",
+    "description": "Executor Trading; Bitcoin, Borsa İstanbul ve altın için algoritmik trading stratejileri geliştirir. Bir ürün seç, şeffaf performansını incele."
+  },
+  "btc": {
+    "title": "ExecutorBTC — Executor Trading",
     "description": "ExecutorBTC, algoritmik BTC stratejisinin işlemlerini gerçek zamanlı ve şeffaf şekilde Binance veya Bybit hesabına yansıtan copy-trading botudur."
+  },
+  "hub": {
+    "eyebrow": "Stratejilerimiz",
+    "title": "Piyasanı seç",
+    "subtitle": "Executor Trading'in algoritmik stratejileri. Performansını incelemek için birini seç.",
+    "soon": "Yakında",
+    "view": "Performansı gör",
+    "returnMonths": "Son {n} ay getirisi",
+    "return1y": "Son 1 yıl getirisi",
+    "products": {
+      "btc": "Binance veya Bybit'te kopyalayabileceğin, trend takipli Bitcoin botu.",
+      "bist": "Borsa İstanbul için hisse seçim stratejisi.",
+      "gold": "Binance veya Bybit'te kopyalayabileceğin, trend takipli altın botu."
+    }
+  },
+  "bist": {
+    "stocks": "Seçilen hisseler",
+    "monthly": "aylık",
+    "cumulative": "kümülatif",
+    "open": "Açık dönem",
+    "live": "Kişisel hesapta canlı işlem görüyor",
+    "proof": "Kanıt iste",
+    "proofMessage": "Merhaba, ExecutorBIST'in özel hesaptaki canlı işlem sonuçlarına ait kanıtı görmek istiyorum.",
+    "metaTitle": "ExecutorBIST — Executor Trading",
+    "metaDescription": "Borsa İstanbul için aylık hisse seçim stratejisi. 2026 sonuçları ve üyelik bekleme listesi.",
+    "eyebrow": "Borsa İstanbul",
+    "intro": "ExecutorBIST, her ayın başında bir hisse sepeti seçen portföy stratejisidir. Aşağıdaki aylık seçimleri ve sonuçları BIST 100 ile karşılaştırarak kendiniz inceleyin.",
+    "join": "Listeye katıl",
+    "statReturn": "ExecutorBIST bileşik getiri",
+    "statIndex": "BIST 100 getirisi",
+    "statPositive": "Pozitif kapanan ay",
+    "howTitle": "Nasıl çalışır?",
+    "how": [
+      {
+        "title": "Her ay yeni sepet",
+        "body": "Her ayın başında hisseler seçilir ve sepet o ay boyunca tutulur."
+      },
+      {
+        "title": "Eşit dağılım",
+        "body": "Ana paranın seçilen hisselere eşit dağıtılması önerilir."
+      },
+      {
+        "title": "Ay başı bildirimi",
+        "body": "Her ayın başında seçilen hisseler e-posta ile bildirilir."
+      }
+    ],
+    "planTitle": "Aylık üyelik yakında",
+    "planBody": "ExecutorBIST'in aylık hisse seçimlerine aylık ücretli abonelikle ulaşılacak. Açıldığında haber almak için e-postanı bırak.",
+    "email": "E-posta adresin",
+    "done": "Listeye eklendin. Üyelik açıldığında haber vereceğiz.",
+    "error": "Kayıt alınamadı. Lütfen daha sonra tekrar dene.",
+    "consent": "E-postan yalnızca ExecutorBIST duyuruları için kullanılır.",
+    "tableTitle": "Aylık sonuçlar & BIST 100 karşılaştırması",
+    "month": "Ay",
+    "badge": "Canlı · Borsa İstanbul · Spot",
+    "title": "Borsa İstanbul'da her ay seçilmiş bir hisse sepeti.",
+    "perfEyebrow": "Performans",
+    "howEyebrow": "Sistem",
+    "planEyebrow": "Üyelik",
+    "monthUnit": "ay",
+    "history": "Sonuç geçmişi",
+    "historySub": "2026 başından beri",
+    "avgOwn": "Ortalama aylık getiri",
+    "proofBody": "Hesap kayıtlarını talep üzerine paylaşıyoruz."
   },
   "nav": {
     "home": "Ana Sayfa",
@@ -71,33 +139,41 @@
     ]
   },
   "footer": {
-    "risk": "Kripto varlık işlemleri yüksek risk içerir. Geçmiş performans gelecekteki sonuçların garantisi değildir.",
+    "risk": "Kripto varlık, hisse senedi ve emtia piyasalarında işlem yapmak yüksek risk içerir; kaldıraçlı işlemlerde risk daha da artar. Geçmiş performans gelecekteki sonuçların garantisi değildir.",
     "legal": "Yasal"
   },
   "pages": {
     "about": {
       "title": "Hakkımızda",
-      "description": "Executor Trading, Binance ve Bybit'te takip edilebilen algoritmik trading stratejileri geliştirir. Biz kimiz, yaklaşımımız ve yol haritamız.",
+      "description": "Executor Trading, Bitcoin, Borsa İstanbul ve altın için algoritmik stratejiler geliştirir. ExecutorBTC, ExecutorBIST, yaklaşımımız ve ücretlendirme.",
       "sections": [
         {
           "title": "Executor Trading nedir?",
-          "body": "Executor Trading, algoritmik trading stratejileri geliştirip bunları büyük borsaların copy trading sistemleri üzerinden erişilebilir kılar. Amacımız; sürekli ekran başında olmayı ya da duygusal kararlar vermeyi gerektirmeyen, kurala ve veriye dayalı stratejileri herkesin takip edebileceği hâle getirmek."
+          "body": "Executor Trading, farklı piyasalar için algoritmik trading stratejileri geliştirir. Amacımız; sürekli ekran başında olmayı ya da duygusal kararlar vermeyi gerektirmeyen, kurala ve veriye dayalı stratejileri herkesin takip edebileceği hâle getirmek."
         },
         {
           "title": "Yaklaşımımız",
-          "body": "Her strateji canlıya alınmadan önce geçmiş veriyle geliştirilir ve farklı piyasa koşullarında test edilir. Kısa vadeli kazanç yerine risk kontrolüne ve istikrara odaklanırız; stratejilerimizi sade, sistematik ve ölçülebilir tutarız."
+          "body": "Kısa vadeli kazanç yerine risk kontrolüne ve istikrara odaklanırız. Stratejilerimizi sade, sistematik ve ölçülebilir tutarız."
         },
         {
-          "title": "Stratejilerimiz",
-          "body": "Şu an aktif olan stratejimiz ExecutorBTC'dir: yalnızca BTC işlemi yapar, v6'da 2x, v7'de 3x kaldıraç kullanır ve işlem sıklığını düşük tutarak büyük hareketleri yakalamayı hedefler."
+          "title": "ExecutorBTC",
+          "body": "Bitcoin için trend takipli stratejimizdir ve Binance ile Bybit'in copy trading sistemlerinden takip edilebilir. Yalnızca BTC işlemi yapar, v6'da 2x, v7'de 3x kaldıraç kullanır ve işlem sıklığını düşük tutarak büyük hareketleri yakalamayı hedefler."
+        },
+        {
+          "title": "ExecutorBIST",
+          "body": "Borsa İstanbul'da her ay başında bir hisse sepeti seçen stratejimizdir. Yalnızca spot piyasada çalışır, kaldıraç kullanmaz. Aylık üyelik yakında açılacak; üyelere seçilen hisseler her ayın başında e-posta ile bildirilecek."
         },
         {
           "title": "Şeffaflık",
-          "body": "Stratejilerimizin işlem geçmişi borsaların copy trading sayfalarında herkese açıktır. Kâr payı yalnızca kârlı dönemlerde, borsanın standart oranıyla alınır; kâr olmayan dönemde kesinti yapılmaz."
+          "body": "ExecutorBTC'nin işlem geçmişi borsaların copy trading sayfalarında herkese açıktır. ExecutorBIST'in aylık sonuçlarını BIST 100 ile karşılaştırmalı olarak yayınlıyoruz; kişisel hesaptaki canlı işlem kayıtlarını talep üzerine paylaşıyoruz."
+        },
+        {
+          "title": "Ücretlendirme",
+          "body": "ExecutorBTC'de kâr payı yalnızca kârlı dönemlerde, borsanın standart oranıyla alınır; kâr olmayan dönemde kesinti yapılmaz. ExecutorBIST ise aylık abonelik ücretiyle sunulacak; fiyat üyelik açılırken duyurulacak."
         },
         {
           "title": "Sırada ne var?",
-          "body": "Mevcut stratejilerimizi geliştirmeye devam ediyor ve belirli aralıklarla yeni sürümler yayınlıyoruz. Altcoinler ve kripto dışı varlıklar için de yeni stratejiler planlanıyor."
+          "body": "Sırada altın için ExecutorGOLD var. Mevcut stratejilerimizi geliştirmeye devam ediyoruz; altcoinler için de yeni stratejiler planlanıyor."
         }
       ]
     },

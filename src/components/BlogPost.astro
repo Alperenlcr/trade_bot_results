@@ -51,7 +51,7 @@ const schema = [
     </p>
     <div class="prose mt-10"><Content /></div>
     <aside class="mt-16 border-t border-border pt-8">
-      <a href={getPath('home', lang)} class="inline-block rounded-m bg-accent px-4 py-2 font-semibold text-on-accent">{t.blog.cta}</a>
+      <a href={getPath(post.data.key === 'executorbist' ? 'bist' : 'btc', lang)} class="inline-block rounded-m bg-accent px-4 py-2 font-semibold text-on-accent">{t.blog.cta}</a>
       <p class="mt-6 text-sm text-text-soft">{t.footer.risk}</p>
     </aside>
   </article>

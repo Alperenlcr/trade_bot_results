@@ -23,7 +23,7 @@ function url(loc: string, alternates: Partial<Record<Lang, string>>, changefreq:
 // Generated at build time (not a static file) so <lastmod> reflects the
 // actual build date — meaningful here because the daily data-update
 // automation triggers a rebuild every time it pushes to data/tables/*.csv.
-// Home carries the build date, the blog index its newest post's date, posts
+// Home and ExecutorBTC carry the build date, the blog index its newest post's date, posts
 // their own (updated) date; other pages don't change on data pushes.
 export const GET: APIRoute = async () => {
   const posts = await getPosts();
@@ -32,6 +32,7 @@ export const GET: APIRoute = async () => {
     const alternates = Object.fromEntries(langs.map((l) => [l, getPath(route, l)]));
     return langs.map((lang) => {
       if (route === 'home') return url(getPath(route, lang), alternates, 'daily', '1.0', day(new Date()));
+      if (route === 'btc') return url(getPath(route, lang), alternates, 'daily', '0.9', day(new Date()));
       if (route === 'blog') return url(getPath(route, lang), alternates, 'weekly', '0.7', newest(lang) && day(newest(lang)!));
       return url(getPath(route, lang), alternates, 'monthly', '0.5');
     });

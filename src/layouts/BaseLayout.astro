@@ -4,7 +4,7 @@ import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
-import { languages, type Lang, type RouteKey } from '../i18n/utils';
+import { getPath, languages, type Lang, type RouteKey } from '../i18n/utils';
 // Arapça metin fontu geç gelince paragraflar yeniden diziliyordu (Lighthouse CLS 0,16); ar sayfalarda önden yüklenir.
 import arabicFont from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
 // Gövde ve başlık fontları CSS'ten sonra keşfedilince yenilemede önce sistem fontu görünüyordu (FOUT).
@@ -31,13 +31,20 @@ const { lang, route, version, ...seo } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {lang === 'en' && route === 'home' && (
-      // Kök adresin tarayıcı diline göre yönlendirmesi (GitHub Pages'te sunucu kuralı yok, bu yüzden istemcide).
+    {route === 'home' && (
+      // Eskiden dashboard kök adresteydi: /#faq, /tr/#analysis gibi linkler ExecutorBTC sayfasına taşınır.
+      <script is:inline define:vars={{ btc: getPath('btc', lang) }}>
+        if (/^#(performance|calculator|strategy|trades|analysis|faq|guide|connect|contact)$/.test(location.hash))
+          location.replace(btc + location.search + location.hash);
+      </script>
+    )}
+    {lang === 'en' && (route === 'home' || route === 'btc' || route === 'bist') && (
+      // İngilizce adresin tarayıcı diline göre yönlendirmesi (GitHub Pages'te sunucu kuralı yok, bu yüzden istemcide).
       // Dil menüsünden seçim yapılmışsa (lang çerezi) dokunmaz.
-      <script is:inline define:vars={{ vp: version ? version + '/' : '' }}>
+      <script is:inline>
         if (!/(^|; )lang=/.test(document.cookie)) {
           var l = (navigator.language || '').slice(0, 2);
-          if (l === 'tr' || l === 'ar' || l === 'zh') location.replace('/' + l + '/' + vp + location.search + location.hash);
+          if (l === 'tr' || l === 'ar' || l === 'zh') location.replace('/' + l + location.pathname + location.search + location.hash);
         }
       </script>
     )}

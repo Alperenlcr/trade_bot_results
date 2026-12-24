@@ -1,7 +1,75 @@
 {
   "meta": {
     "title": "Executor Trading — Transparent performance. Smart following.",
+    "description": "Executor Trading builds algorithmic trading strategies for Bitcoin, Borsa Istanbul and gold. Choose a product and explore its transparent performance."
+  },
+  "btc": {
+    "title": "ExecutorBTC — Executor Trading",
     "description": "ExecutorBTC is a copy-trading bot that mirrors the trades of its algorithmic BTC strategy to your Binance or Bybit account in real time, transparently."
+  },
+  "hub": {
+    "eyebrow": "Our strategies",
+    "title": "Choose your market",
+    "subtitle": "Algorithmic strategies by Executor Trading. Pick one to explore its performance.",
+    "soon": "Coming soon",
+    "view": "View performance",
+    "returnMonths": "Return, last {n} months",
+    "return1y": "Return, last 1 year",
+    "products": {
+      "btc": "Trend-following Bitcoin bot you can copy on Binance or Bybit.",
+      "bist": "Stock selection strategy for Borsa Istanbul.",
+      "gold": "Trend-following gold bot you can copy on Binance or Bybit."
+    }
+  },
+  "bist": {
+    "stocks": "Selected stocks",
+    "monthly": "monthly",
+    "cumulative": "cumulative",
+    "open": "Open period",
+    "live": "Live traded in a private account",
+    "proof": "Request proof",
+    "proofMessage": "Hello, I would like to see proof of ExecutorBIST's live trading results in the private account.",
+    "metaTitle": "ExecutorBIST — Executor Trading",
+    "metaDescription": "Monthly stock selection strategy for Borsa Istanbul. 2026 results and membership waitlist.",
+    "eyebrow": "Borsa Istanbul",
+    "intro": "ExecutorBIST is a portfolio strategy that selects a basket of stocks at the start of each month. See the monthly selections and results below, side by side with the BIST 100.",
+    "join": "Join the waitlist",
+    "statReturn": "ExecutorBIST compounded return",
+    "statIndex": "BIST 100 return",
+    "statPositive": "Positive months",
+    "howTitle": "How does it work?",
+    "how": [
+      {
+        "title": "A new basket every month",
+        "body": "Stocks are selected at the start of each month and the basket is held for that month."
+      },
+      {
+        "title": "Equal weighting",
+        "body": "It is recommended to split your capital equally across the selected stocks."
+      },
+      {
+        "title": "Start-of-month email",
+        "body": "The selected stocks are sent to you by email at the start of each month."
+      }
+    ],
+    "planTitle": "Monthly membership coming soon",
+    "planBody": "ExecutorBIST's monthly stock selections will be available through a paid monthly subscription. Leave your email to hear when it opens.",
+    "email": "Your email address",
+    "done": "You're on the list. We'll let you know when membership opens.",
+    "error": "We couldn't save your request. Please try again later.",
+    "consent": "Your email is used only for ExecutorBIST announcements.",
+    "tableTitle": "Monthly results & BIST 100 comparison",
+    "month": "Month",
+    "badge": "Live · Borsa Istanbul · Spot",
+    "title": "A selected basket of Borsa Istanbul stocks, every month.",
+    "perfEyebrow": "Performance",
+    "howEyebrow": "System",
+    "planEyebrow": "Membership",
+    "monthUnit": "months",
+    "history": "Track record",
+    "historySub": "Since the start of 2026",
+    "avgOwn": "Average monthly return",
+    "proofBody": "Account records are shared on request."
   },
   "nav": {
     "home": "Home",
@@ -71,33 +139,41 @@
     ]
   },
   "footer": {
-    "risk": "Crypto asset trading involves high risk. Past performance is not a guarantee of future results.",
+    "risk": "Trading crypto assets, equities and commodities involves high risk, and leverage increases it further. Past performance is not a guarantee of future results.",
     "legal": "Legal"
   },
   "pages": {
     "about": {
       "title": "About",
-      "description": "Executor Trading develops algorithmic trading strategies you can follow on Binance and Bybit. Who we are, our approach and our roadmap.",
+      "description": "Executor Trading develops algorithmic strategies for Bitcoin, Borsa Istanbul and gold. ExecutorBTC, ExecutorBIST, our approach and pricing.",
       "sections": [
         {
           "title": "What is Executor Trading?",
-          "body": "Executor Trading develops algorithmic trading strategies and makes them available through the copy-trading systems of major exchanges. Our goal is to offer rule-based, data-driven strategies that anyone can follow, without the need for constant screen time or emotional decisions."
+          "body": "Executor Trading develops algorithmic trading strategies for different markets. Our goal is to offer rule-based, data-driven strategies that anyone can follow, without the need for constant screen time or emotional decisions."
         },
         {
           "title": "Our approach",
-          "body": "Every strategy is developed on historical data and tested under different market conditions before it goes live. We focus on risk control and consistency rather than short-term gains, and we keep our strategies simple, systematic and measurable."
+          "body": "We focus on risk control and consistency rather than short-term gains, and we keep our strategies simple, systematic and measurable."
         },
         {
-          "title": "Our strategies",
-          "body": "Our currently active strategy is ExecutorBTC: it trades BTC only, uses 2x leverage in v6 and 3x in v7, and keeps trade frequency low, aiming to catch large moves."
+          "title": "ExecutorBTC",
+          "body": "Our trend-following strategy for Bitcoin, available through the copy-trading systems of Binance and Bybit. It trades BTC only, uses 2x leverage in v6 and 3x in v7, and keeps trade frequency low, aiming to catch large moves."
+        },
+        {
+          "title": "ExecutorBIST",
+          "body": "Our strategy that selects a basket of Borsa Istanbul stocks at the start of each month. It works on the spot market only and uses no leverage. Monthly membership is opening soon; members will receive the selected stocks by email at the start of each month."
         },
         {
           "title": "Transparency",
-          "body": "The trade history of our strategies is publicly visible on the exchanges' copy-trading pages. Profit share is taken only in profitable periods, at the exchange's standard rate; nothing is deducted when there is no profit."
+          "body": "The trade history of ExecutorBTC is publicly visible on the exchanges' copy-trading pages. We publish ExecutorBIST's monthly results side by side with the BIST 100, and share the live trading records from our private account on request."
+        },
+        {
+          "title": "Pricing",
+          "body": "For ExecutorBTC, profit share is taken only in profitable periods, at the exchange's standard rate; nothing is deducted when there is no profit. ExecutorBIST will be offered as a monthly subscription; the price will be announced when membership opens."
         },
         {
           "title": "What's next",
-          "body": "We keep improving our existing strategies and release new versions at regular intervals. Strategies for altcoins and non-crypto assets are planned."
+          "body": "ExecutorGOLD, for gold, is next. We keep improving our existing strategies, and strategies for altcoins are also planned."
         }
       ]
     },

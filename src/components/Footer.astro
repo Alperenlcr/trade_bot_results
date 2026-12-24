@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { products } from '../data/products';
 import config from '../../data/config.json';
 import { getPath, legalRoutes, useTranslations, type Lang } from '../i18n/utils';
 
@@ -32,7 +33,16 @@ const social = Object.entries(config.social).filter(([, url]) => url);
         </ul>
       )}
     </div>
-    <nav aria-label={t.footer.legal} class="flex gap-12">
+    <nav aria-label={t.footer.legal} class="flex flex-wrap gap-x-12 gap-y-6">
+      <ul class="space-y-1">
+        {products.map((p) => (
+          <li>
+            {p.route
+              ? <a href={getPath(p.route, lang)} class="inline-block py-1 text-text-soft hover:text-text">{p.name}</a>
+              : <span class="inline-block py-1 text-text-soft/60">{p.name} · {t.hub.soon}</span>}
+          </li>
+        ))}
+      </ul>
       <ul class="space-y-1">
         <li><a href={getPath('about', lang)} class="inline-block py-1 text-text-soft hover:text-text">{t.nav.about}</a></li>
         <li><a href={getPath('blog', lang)} class="inline-block py-1 text-text-soft hover:text-text">{t.nav.blog}</a></li>

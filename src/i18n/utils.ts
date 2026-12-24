@@ -26,6 +26,8 @@ export const useTranslations = (lang: Lang) => dictionaries[lang];
 // Slug'lar varsayılan olarak İngilizce; yalnızca çevrilen diller override eder.
 const slugs = {
   home: '',
+  btc: 'btc',
+  bist: 'bist',
   about: 'about',
   blog: 'blog',
   risk: 'legal/risk',
@@ -46,13 +48,13 @@ const slugOverrides: Partial<Record<Lang, Partial<Record<RouteKey, string>>>> = 
   },
 };
 
-/** getPath('about', 'tr') → '/tr/hakkimizda/', getPath('home', 'en') → '/'
+/** getPath('about', 'tr') → '/tr/hakkimizda/', getPath('home', 'en') → '/', getPath('btc', 'tr') → '/tr/btc/'
  *  Sondaki '/': GitHub Pages klasör adreslerini '/'suz istekte '/'lıya yönlendirir; linkler baştan '/'lı olsun. */
 export function getPath(route: RouteKey, lang: Lang, version?: string) {
   const slug = slugOverrides[lang]?.[route] ?? slugs[route];
   const prefix = lang === defaultLang ? '' : `/${lang}`;
-  // Arşivlenmiş bot sürümü yalnızca ana sayfada: /v6/, /tr/v6/ …
-  if (version && route === 'home') return `${prefix}/${version}/`;
+  // Arşivlenmiş bot sürümü yalnızca ExecutorBTC sayfasında: /btc/v6/, /tr/btc/v6/ …
+  if (version && route === 'btc') return `${prefix}/${slug}/${version}/`;
   return `${prefix}/${slug}/`.replace(/\/+$/, '/');
 }
 

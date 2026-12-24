@@ -1,7 +1,75 @@
 {
   "meta": {
     "title": "Executor Trading — 透明业绩，智能跟单。",
+    "description": "Executor Trading 为比特币、伊斯坦布尔证券交易所和黄金开发算法交易策略。选择产品，查看透明的业绩表现。"
+  },
+  "btc": {
+    "title": "ExecutorBTC — Executor Trading",
     "description": "ExecutorBTC 是一个跟单交易机器人，将其 BTC 算法策略的交易实时、透明地同步到您的 Binance 或 Bybit 账户。"
+  },
+  "hub": {
+    "eyebrow": "我们的策略",
+    "title": "选择您的市场",
+    "subtitle": "Executor Trading 的算法策略。选择一个查看其业绩。",
+    "soon": "即将推出",
+    "view": "查看业绩",
+    "returnMonths": "近 {n} 个月收益",
+    "return1y": "近 1 年收益",
+    "products": {
+      "btc": "趋势跟踪比特币机器人，可在 Binance 或 Bybit 上跟单。",
+      "bist": "面向伊斯坦布尔证券交易所的选股策略。",
+      "gold": "趋势跟踪黄金机器人，可在 Binance 或 Bybit 上跟单。"
+    }
+  },
+  "bist": {
+    "stocks": "所选股票",
+    "monthly": "月度",
+    "cumulative": "累计",
+    "open": "进行中",
+    "live": "已在私人账户实盘运行",
+    "proof": "申请查看证明",
+    "proofMessage": "您好，我想查看 ExecutorBIST 在私人账户中的实盘交易证明。",
+    "metaTitle": "ExecutorBIST — Executor Trading",
+    "metaDescription": "面向伊斯坦布尔证券交易所的每月选股策略。2026 年业绩与会员候补名单。",
+    "eyebrow": "伊斯坦布尔证券交易所",
+    "intro": "ExecutorBIST 是每月初选出一篮子股票的投资组合策略。下方可查看每月选股与业绩，并与 BIST 100 对比。",
+    "join": "加入候补名单",
+    "statReturn": "ExecutorBIST 复合收益",
+    "statIndex": "BIST 100 收益",
+    "statPositive": "盈利月份",
+    "howTitle": "如何运作？",
+    "how": [
+      {
+        "title": "每月新组合",
+        "body": "每月初选股，并在当月持有该组合。"
+      },
+      {
+        "title": "平均分配",
+        "body": "建议将本金平均分配到所选股票中。"
+      },
+      {
+        "title": "月初邮件通知",
+        "body": "每月初通过邮件向您发送所选股票。"
+      }
+    ],
+    "planTitle": "月度会员即将推出",
+    "planBody": "ExecutorBIST 的每月选股将以按月付费订阅的方式提供。留下邮箱，开放时通知您。",
+    "email": "您的邮箱",
+    "done": "您已加入名单，会员开放时我们会通知您。",
+    "error": "提交失败，请稍后重试。",
+    "consent": "您的邮箱仅用于 ExecutorBIST 通知。",
+    "tableTitle": "月度业绩与 BIST 100 对比",
+    "month": "月份",
+    "badge": "运行中 · 伊斯坦布尔证券交易所 · 现货",
+    "title": "每月精选一篮子伊斯坦布尔证券交易所股票。",
+    "perfEyebrow": "业绩表现",
+    "howEyebrow": "系统",
+    "planEyebrow": "会员",
+    "monthUnit": "个月",
+    "history": "业绩记录",
+    "historySub": "自 2026 年初",
+    "avgOwn": "平均月收益",
+    "proofBody": "账户记录可应要求提供。"
   },
   "nav": {
     "home": "首页",
@@ -71,33 +139,41 @@
     ]
   },
   "footer": {
-    "risk": "加密资产交易具有高风险。过往业绩不代表未来表现。",
+    "risk": "加密资产、股票和大宗商品交易具有高风险，杠杆会进一步放大风险。过往业绩不代表未来表现。",
     "legal": "法律信息"
   },
   "pages": {
     "about": {
       "title": "关于我们",
-      "description": "Executor Trading 开发可在 Binance 和 Bybit 上跟单的算法交易策略。了解我们是谁、我们的方法与发展规划。",
+      "description": "Executor Trading 为比特币、伊斯坦布尔证券交易所和黄金开发算法策略。了解 ExecutorBTC、ExecutorBIST、我们的方法与收费方式。",
       "sections": [
         {
           "title": "Executor Trading 是什么？",
-          "body": "Executor Trading 开发算法交易策略，并通过主流交易所的跟单系统向用户提供。我们的目标是提供基于规则和数据的策略，让任何人都能跟随，无需时刻盯盘，也无需做出情绪化决策。"
+          "body": "Executor Trading 针对不同市场开发算法交易策略。我们的目标是提供基于规则和数据的策略，让任何人都能跟随，无需时刻盯盘，也无需做出情绪化决策。"
         },
         {
           "title": "我们的方法",
-          "body": "每个策略在上线前都基于历史数据开发，并在不同市场环境下经过测试。我们注重风险控制和稳定性，而非短期收益，并让策略保持简单、系统且可衡量。"
+          "body": "我们注重风险控制和稳定性，而非短期收益，并让策略保持简单、系统且可衡量。"
         },
         {
-          "title": "我们的策略",
-          "body": "目前运行中的策略是 ExecutorBTC：只交易 BTC，v6 为 2 倍杠杆、v7 为 3 倍杠杆，并保持较低的交易频率，目标是捕捉大行情。"
+          "title": "ExecutorBTC",
+          "body": "我们的比特币趋势跟踪策略，可通过 Binance 和 Bybit 的跟单系统跟随。只交易 BTC，v6 为 2 倍杠杆、v7 为 3 倍杠杆，并保持较低的交易频率，目标是捕捉大行情。"
+        },
+        {
+          "title": "ExecutorBIST",
+          "body": "我们每月初在伊斯坦布尔证券交易所选出一篮子股票的策略。仅在现货市场运行，不使用杠杆。月度会员即将开放，会员将在每月初通过邮件收到所选股票。"
         },
         {
           "title": "透明度",
-          "body": "我们策略的交易记录在各交易所的跟单页面上公开可见。利润分成仅在盈利期间按交易所标准比例收取，未盈利时不扣除任何费用。"
+          "body": "ExecutorBTC 的交易记录在各交易所的跟单页面上公开可见。我们发布 ExecutorBIST 与 BIST 100 对比的月度业绩，并可应要求提供私人账户的实盘交易记录。"
+        },
+        {
+          "title": "收费方式",
+          "body": "ExecutorBTC 仅在盈利期间按交易所标准比例收取利润分成，未盈利时不扣除任何费用。ExecutorBIST 将以月度订阅方式提供，价格将在会员开放时公布。"
         },
         {
           "title": "未来计划",
-          "body": "我们持续改进现有策略，并定期发布新版本。未来还计划推出针对山寨币和非加密资产的策略。"
+          "body": "下一步是面向黄金的 ExecutorGOLD。我们持续改进现有策略，未来还计划推出针对山寨币的策略。"
         }
       ]
     },

@@ -54,7 +54,7 @@ export function loadSiteData(lang: Lang, versionId?: string): SiteInitialData {
   const cur = vs.find((v) => v.id === versionId) ?? latest;
   const dir = cur.dir;
   const readCsvV = (name: string) => readCsv(dir, name);
-  const paths = Object.fromEntries(vs.map((v) => [v.id, getPath('home', lang, v.id === latest.id ? undefined : v.id)]));
+  const paths = Object.fromEntries(vs.map((v) => [v.id, getPath('btc', lang, v.id === latest.id ? undefined : v.id)]));
   const version: VersionInfo = { current: cur.id, latest: latest.id, dir, isLatest: cur.id === latest.id, leverage: cur.leverage ?? 2, retiredAt: cur.retiredAt, paths, switches: switchPoints(vs) };
   const dash = JSON.parse(readFileSync(path.join(DATA_DIR, 'i18n.json'), 'utf-8'));
   const site = useTranslations(lang);

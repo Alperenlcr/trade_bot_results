@@ -1,6 +1,8 @@
 ---
 // Tüm dillerdeki tüm sayfalar src/i18n/utils.ts slug tablosundan, blog yazıları src/content/blog'dan üretilir.
-import HomePage from '../components/HomePage.astro';
+import HubPage from '../components/HubPage.astro';
+import BistPage from '../components/BistPage.astro';
+import BtcPage from '../components/BtcPage.astro';
 import ContentPage from '../components/ContentPage.astro';
 import BlogIndex from '../components/BlogIndex.astro';
 import BlogPost from '../components/BlogPost.astro';
@@ -15,9 +17,9 @@ export async function getStaticPaths() {
     ...langs.flatMap((lang) =>
       routeKeys.map((route) => ({ params: { path: toParam(getPath(route, lang)) }, props: { lang, route, posts } })),
     ),
-    // Arşivlenmiş bot sürümlerinin ana sayfaları: /v6/, /tr/v6/ …
+    // Arşivlenmiş bot sürümlerinin sayfaları: /btc/v6/, /tr/btc/v6/ …
     ...archivedVersions().flatMap((v) => langs.map((lang) => ({
-      params: { path: toParam(getPath('home', lang, v.id)) }, props: { lang, route: 'home' as RouteKey, posts, version: v.id },
+      params: { path: toParam(getPath('btc', lang, v.id)) }, props: { lang, route: 'btc' as RouteKey, posts, version: v.id },
     }))),
     ...posts.map((post) => ({ params: { path: toParam(postPath(post)) }, props: { lang: postLang(post), post, posts } })),
   ];
@@ -26,6 +28,8 @@ export async function getStaticPaths() {
 const { lang, route, post, posts, version } = Astro.props as { lang: Lang; route?: RouteKey; post?: Post; posts: Post[]; version?: string };
 ---
 {post ? <BlogPost post={post} posts={posts} />
-  : route === 'home' ? <HomePage lang={lang} version={version} />
+  : route === 'home' ? <HubPage lang={lang} />
+  : route === 'btc' ? <BtcPage lang={lang} version={version} />
+  : route === 'bist' ? <BistPage lang={lang} />
   : route === 'blog' ? <BlogIndex lang={lang} posts={posts} />
   : <ContentPage lang={lang} route={route!} />}

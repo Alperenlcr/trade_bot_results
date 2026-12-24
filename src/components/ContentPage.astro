@@ -2,9 +2,10 @@
 // Hakkında ve yasal sayfalar. Metin `pages.<route>.sections` içindeyse gösterilir,
 // yoksa placeholder.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { useTranslations, type Lang, type RouteKey } from '../i18n/utils';
+import { products } from '../data/products';
+import { getPath, useTranslations, type Lang, type RouteKey } from '../i18n/utils';
 
-interface Props { lang: Lang; route: Exclude<RouteKey, 'home' | 'blog'> }
+interface Props { lang: Lang; route: Exclude<RouteKey, 'home' | 'btc' | 'bist' | 'blog'> }
 const { lang, route } = Astro.props;
 const t = useTranslations(lang);
 const page = t.pages[route];
@@ -22,6 +23,13 @@ const sections = 'sections' in page ? page.sections : null;
       ))
     ) : (
       <p class="mt-8 text-text-soft">{t.placeholder}</p>
+    )}
+    {route === 'about' && (
+      <p class="mt-10 flex flex-wrap gap-3">
+        {products.filter((p) => p.route).map((p) => (
+          <a href={getPath(p.route!, lang)} class="rounded-m bg-accent px-4 py-2 font-semibold text-on-accent">{p.name} <span class="inline-block rtl:-scale-x-100">→</span></a>
+        ))}
+      </p>
     )}
   </article>
 </BaseLayout>

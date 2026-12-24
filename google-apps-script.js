@@ -53,13 +53,29 @@ function saveContact(data) {
   });
 }
 
+// ExecutorBIST bekleme listesi ayrı bir tabloda: Zaman damgası | Email | Ek yorumlar
+const WAITLIST_SHEET_ID = '1AIDFgtzCiLwsQZGtUGfqFwS_p5vPrSSe_iIWe49grzU';
+
+function saveWaitlist(data) {
+  const email = String(data.email || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Invalid email');
+  SpreadsheetApp.openById(WAITLIST_SHEET_ID).getSheets()[0]
+    .appendRow([new Date(), clean(email), 'ExecutorBIST wishlist']);
+}
+
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     // Honeypot: gerçek kullanıcı gizli "website" alanını görmez, botlar doldurur. Bota başarı döner, satır yazılmaz.
     if (data.website) {
       return ContentService
-        .createTextOutput(JSON.stringify({ success: true }))
+        .createTextOutput(JSON.stringify({ success: true, type: data.type }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    if (data.type === 'waitlist') {
+      saveWaitlist(data);
+      return ContentService
+        .createTextOutput(JSON.stringify({ success: true, type: 'waitlist' }))
         .setMimeType(ContentService.MimeType.JSON);
     }
     if (data.type === 'contact') {

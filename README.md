@@ -35,7 +35,8 @@ npm run preview   # üretilen dist/'i yerel olarak sun
 │   ├── lib/loadSiteData.ts        # build-time veri okuma (data/i18n.json, config.json, küçük CSV'ler)
 │   └── components/
 │       ├── App.tsx                # dashboard adası (grafik, tablolar, SSS, rehber, referral formu)
-│       ├── HomePage.astro         # ana sayfa: App + sections/HowItWorks
+│       ├── HubPage.astro          # ana sayfa: ürün seçimi (BTC / BIST / GOLD)
+│       ├── BtcPage.astro          # /btc/: App + sections/HowItWorks
 │       └── styleUtil.ts           # inline CSS string → React style objesi yardımcı fonksiyonu
 ├── scripts/copy-static.mjs        # build sonrası assets/, robots.txt, sitemap.xml, llms.txt
 │                                   #   ve lazy-fetch edilen büyük CSV'leri dist/'e kopyalar

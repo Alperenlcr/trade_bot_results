@@ -1,0 +1,60 @@
+---
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { latestVersion } from '../lib/versions';
+// Ana sayfa: ürün seçimi. Liste src/data/products.ts'te.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { products } from '../data/products';
+import { bistClosed } from '../data/bist';
+import { getPath, languages, useTranslations, type Lang } from '../i18n/utils';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const url = new URL(getPath('home', lang), Astro.site).href;
+// BTC sayfasındaki 1 yıllık grafiğin başlık değeri: güncel sürümün 1y.csv'sindeki son portföy getirisi.
+const last1y = readFileSync(path.join(process.cwd(), 'data', latestVersion().dir, '1y.csv'), 'utf-8').trim().split('\n').at(-1)!;
+const ret = Number(last1y.split(',')[1]);
+const locale = { en: 'en-US', tr: 'tr-TR', ar: 'ar-u-nu-latn', zh: 'zh-Hans-u-nu-latn' }[lang];
+const btcReturn = (ret > 0 ? '+' : '') + ret.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+// BIST: blog tablosundaki son kapanan ayın kümülatif değeri (/bist/ sayfasındaki bileşik getiriyle aynı).
+const bistRet = bistClosed.at(-1)!.ownTotal!;
+const bistReturn = (bistRet > 0 ? '+' : '') + bistRet.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Executor Trading', url, inLanguage: languages[lang].hreflang }];
+---
+<BaseLayout lang={lang} route="home" title={t.meta.title} description={t.meta.description} schema={schema}>
+  <section class="mx-auto max-w-6xl px-4 pt-[72px] pb-16 sm:px-6 sm:pb-24">
+    <div class="text-center">
+      <p class="mb-2 font-display text-xs uppercase tracking-[1px] text-accent">{t.hub.eyebrow}</p>
+      <h1 class="text-4xl font-bold sm:text-5xl">{t.hub.title}</h1>
+      <p class="mx-auto mt-4 max-w-xl leading-relaxed text-text-soft">{t.hub.subtitle}</p>
+    </div>
+    <div class="mt-12 grid gap-4 md:grid-cols-3">
+      {products.map((p) => {
+        const href = p.route && getPath(p.route, lang);
+        const Card = href ? 'a' : 'div';
+        return (
+          <Card href={href} class:list={['flex flex-col rounded-l border border-t-2 border-border bg-surface p-7',
+            href ? 'border-t-accent transition hover:-translate-y-0.5 hover:border-accent' : 'opacity-60']}>
+            <h2 class="text-start text-2xl font-bold rtl:text-right" dir="ltr">{p.name}</h2>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-text-soft">{t.hub.products[p.key]}</p>
+            {p.key === 'btc' && (
+              <p class="mt-5">
+                <span class:list={['block font-display text-3xl font-bold', ret >= 0 ? 'text-positive' : 'text-text']}><bdi dir="ltr">{btcReturn}</bdi></span>
+                <span class="mt-1 block text-xs text-text-soft">{t.hub.return1y}</span>
+              </p>
+            )}
+            {p.key === 'bist' && (
+              <p class="mt-5">
+                <span class:list={['block font-display text-3xl font-bold', bistRet >= 0 ? 'text-positive' : 'text-text']}><bdi dir="ltr">{bistReturn}</bdi></span>
+                <span class="mt-1 block text-xs text-text-soft">{t.hub.returnMonths.replace('{n}', String(bistClosed.length))}</span>
+              </p>
+            )}
+            {href
+              ? <span class="mt-6 self-start rounded-m bg-accent px-4 py-2 text-sm font-semibold text-on-accent">{t.hub.view} <span class="inline-block rtl:-scale-x-100">→</span></span>
+              : <span class="mt-6 self-start rounded-m border border-border px-4 py-2 font-display text-xs uppercase tracking-[.5px] text-text-soft">{t.hub.soon}</span>}
+          </Card>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

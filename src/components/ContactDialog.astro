@@ -1,0 +1,76 @@
+---
+// BTC sayfasındaki (App.tsx) iletişim formunun React'siz hali: aynı metinler, aynı uç nokta.
+// `[data-contact-message]` taşıyan düğme formu o mesajla, `#contact` (header düğmesi) boş açar.
+import config from '../../data/config.json';
+import dash from '../../data/i18n.json';
+import type { Lang } from '../i18n/utils';
+
+const { lang } = Astro.props as { lang: Lang };
+const d = dash[lang];
+---
+<dialog id="contact-dialog" aria-labelledby="contact-title"
+  class="app m-auto max-h-[90vh] w-[calc(100%-2.5rem)] max-w-[520px] rounded-l border border-border bg-surface p-0 text-text backdrop:bg-black/70 backdrop:backdrop-blur-sm">
+  <div class="flex items-center justify-between border-b border-border px-6 pt-5 pb-4">
+    <h2 id="contact-title" style="font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:-.3px">{d.ct_title}</h2>
+    <form method="dialog"><button aria-label={d.lb_close} class="size-9 cursor-pointer rounded-m border border-border text-text-soft">✕</button></form>
+  </div>
+  <form data-contact data-endpoint={config.referral.formEndpoint} data-lang={lang} data-error={d.ref_error} data-done={d.ct_success_title} data-sending={d.ref_submitting}
+    class="flex flex-col gap-4 p-6">
+    <label class="ref-field"><span class="ref-label">{d.ct_name}</span><input name="name" autocomplete="name" maxlength="200" class="ref-input" /></label>
+    <label class="ref-field"><span class="ref-label">{d.ref_email} <span class="req">*</span></span><input name="email" type="email" required autocomplete="email" maxlength="200" placeholder={d.ref_email_ph} class="ref-input" /></label>
+    <label class="ref-field"><span class="ref-label">{d.ct_msg} <span class="req">*</span></span><textarea name="message" required rows="6" maxlength="5000" placeholder={d.ct_msg_ph} class="ref-input" style="height:auto;padding:12px 14px;resize:vertical;line-height:1.5"></textarea></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] size-px opacity-0" />
+    <p data-contact-status role="status" class="text-sm text-accent empty:hidden"></p>
+    <button type="submit" class="h-12 cursor-pointer rounded-l bg-accent font-semibold text-on-accent disabled:cursor-wait disabled:opacity-60">{d.ct_submit}</button>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#contact-dialog')!;
+  const form = dialog.querySelector<HTMLFormElement>('[data-contact]')!;
+  const status = form.querySelector<HTMLElement>('[data-contact-status]')!;
+  const message = form.querySelector('textarea')!;
+  let prefill = '';
+
+  function open(text = '') {
+    // Ziyaretçinin kendi yazdığı mesajın üstüne yazma; yalnızca boşsa ya da hazır metinse değiştir.
+    if (!message.value || message.value === prefill) message.value = text;
+    prefill = text;
+    status.textContent = '';
+    dialog.showModal();
+  }
+  document.querySelectorAll<HTMLElement>('[data-contact-message]').forEach((el) => el.addEventListener('click', () => open(el.dataset.contactMessage)));
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  // Hash hemen silinir ki aynı düğmeye tekrar basınca hashchange yine tetiklensin.
+  function onHash() {
+    if (location.hash !== '#contact') return;
+    history.replaceState(null, '', location.pathname + location.search);
+    open();
+  }
+  addEventListener('hashchange', onHash);
+  onHash();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = form.dataset.sending!;
+    status.textContent = '';
+    try {
+      const r = await fetch(form.dataset.endpoint!, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ type: 'contact', lang: form.dataset.lang, ...Object.fromEntries(new FormData(form)) }),
+      });
+      const json = await r.json().catch(() => ({}));
+      if (!r.ok || json.success === false) throw new Error(json.error || `HTTP ${r.status}`);
+      form.reset();
+      status.textContent = form.dataset.done!;
+    } catch {
+      status.textContent = form.dataset.error!;
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+</script>
