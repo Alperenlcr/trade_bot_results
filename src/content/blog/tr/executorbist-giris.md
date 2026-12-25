@@ -5,7 +5,7 @@ pubDate: 2026-12-08
 key: executorbist
 ---
 
-**ExecutorBIST**, Borsa İstanbul'da her ay belirli bir hisse sepeti seçen bir portföy stratejisidir. 2026 başından beri aktiftir ve Ocak–Kasım döneminde **bileşik %80,72** getiri sağlamıştır. Aynı dönemde BIST 100 endeksi **%−2,81** getiride kalmıştır.
+**ExecutorBIST**, Borsa İstanbul'da her ay belirli bir hisse sepeti seçen bir portföy stratejisidir. 2026 başından beri aktiftir ve {{period}} döneminde **bileşik {{return}}** getiri sağlamıştır. Aynı dönemde BIST 100 endeksi **{{index}}** getiride kalmıştır.
 
 ## ExecutorBIST nasıl çalışır?
 
@@ -14,26 +14,13 @@ key: executorbist
 - Seçimler ay ay yenilenir; bir önceki aydaki hisseler uygunsa sepette kalmaya devam eder.
 - Yalnızca **Borsa İstanbul hisseleri** ile çalışır; kaldıraç kullanılmaz.
 
-## 2026 sonuçları
+## Sonuçlar
 
-Ocak–Kasım 2026 döneminde tamamlanan 11 ayın **8'i pozitif** kapanmıştır. En iyi ay **Ocak (%+29,67)**, en zayıf ay **Ekim (%−13,70)** olmuştur. ExecutorBIST, BIST 100'ün **yaklaşık 83,5 puan** önünde dönemi tamamlamıştır.
+{{period}} döneminde tamamlanan {{months}} ayda pozitif kapanan ay sayısı **{{positive}}** olmuştur. En iyi ay **{{bestMonth}} ({{best}})**, en zayıf ay **{{worstMonth}} ({{worst}})** olmuştur. {{lead}}
 
-| Ay | Seçilen hisseler | ExecutorBIST aylık | ExecutorBIST kümülatif | BIST 100 aylık | BIST 100 kümülatif |
-|---|---|---|---|---|---|
-| Ocak 2026 | EKGYO, ENKAI, GUBRF, KTLEV, ATATP, TKNSA | +29,67% | +29,67% | +22,88% | +22,88% |
-| Şubat 2026 | EKGYO, IZENR, GUBRF, KTLEV, TKNSA, ATATP | −5,36% | +22,72% | −0,87% | +21,81% |
-| Mart 2026 | EKGYO, IZENR, DSTKF, KTLEV, ESCOM, EBEBK, ATATP, ALVES | +15,85% | +42,17% | −6,76% | +13,58% |
-| Nisan 2026 | TUREX, AKSEN, DSTKF, TRALT, ESCOM, EBEBK, ATATP, GEDZA | +16,13% | +65,10% | +12,91% | +28,25% |
-| Mayıs 2026 | TUREX, AKSEN, TTKOM, TRALT, ENERY, ESCOM, EBEBK, ATATP, GEDZA | +9,30% | +80,46% | −5,40% | +21,32% |
-| Haziran 2026 | BIMAS, TRALT, EUPWR, EFOR, TRMET, ESCOM, KOTON, EBEBK | +5,07% | +89,61% | +3,36% | +25,40% |
-| Temmuz 2026 | TRMET, TRALT, EFOR, EUPWR, BIMAS, ESCOM, EBEBK | +6,61% | +102,14% | −4,70% | +19,51% |
-| Ağustos 2026 | BIMAS, TAVHL, TRMET, TRALT, CWENE, ESCOM, EBEBK | +6,10% | +114,48% | +6,51% | +27,28% |
-| Eylül 2026 | PETKM, SASA, BIMAS, TAVHL, ESCOM | −9,04% | +95,09% | −16,65% | +6,09% |
-| Ekim 2026 | KORDS, TAVHL, TKFEN, SASA, PETKM, TUPRS, CCOLA, EGEGY | −13,70% | +68,36% | −9,94% | −4,46% |
-| Kasım 2026 | BIMAS, TCKRC, PETKM, SASA, TAVHL, TKFEN | +7,34% | +80,72% | +1,72% | −2,81% |
-| Aralık 2026 | ISDMR, AHGAZ, CVKMD, TAVHL, TCKRC, TOASO, TUPRS, PETKM | Açık dönem | — | Açık dönem | — |
+{{table}}
 
-Aralık 2026 dönemi henüz açık olduğu için getirisi ay sonunda tabloya eklenecektir.
+{{openNote}}
 
 ## Riskler
 

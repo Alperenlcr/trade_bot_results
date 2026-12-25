@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# main'e her push'ta (x'in günlük data/tables push'u dahil) yayınlanır.
+# main'e her push'ta (x'in günlük data/ExecutorBTC/tables push'u dahil) yayınlanır.
 # indices.yml'in commit'leri GITHUB_TOKEN ile atıldığı için push tetiklemez; workflow_run onu yakalar.
 on:
   push:

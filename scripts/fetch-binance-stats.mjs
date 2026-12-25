@@ -1,11 +1,11 @@
 // Pulls the lead-trader AUM and current copier count from Binance's public copy-trading API
-// into data/binance.json (hero follower card). Run daily by .github/workflows/indices.yml.
+// into data/ExecutorBTC/binance.json (hero follower card). Run daily by .github/workflows/indices.yml.
 // On any error it exits non-zero without touching the existing file.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const PORTFOLIO_ID = '4965482140792366337';
-const OUT = fileURLToPath(new URL('../data/binance.json', import.meta.url));
+const OUT = fileURLToPath(new URL('../data/ExecutorBTC/binance.json', import.meta.url));
 
 const res = await fetch(
   `https://www.binance.com/bapi/futures/v1/friendly/future/copy-trade/lead-portfolio/detail?portfolioId=${PORTFOLIO_ID}`,

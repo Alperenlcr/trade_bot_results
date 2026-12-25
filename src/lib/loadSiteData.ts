@@ -6,10 +6,10 @@ import { groupPerf } from './perf';
 import { latestVersion, loadVersions, switchPoints } from './versions';
 
 // data/ lives at the repo root (untouched — a daily external automation
-// updates data/tables/*.csv and pushes directly to it). Resolved from the
+// updates data/ExecutorBTC/tables/*.csv and pushes directly to it). Resolved from the
 // cwd, not import.meta.url: Astro 7 bundles this file into dist/.prerender/.
 const ROOT = process.cwd();
-const DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = path.join(ROOT, 'data', 'ExecutorBTC');
 
 export interface MonthlyRow { m: string; p: number; b: number }
 export interface YearlyRow { y: string; p: number; b: number }
@@ -19,7 +19,7 @@ export interface SeriesPoint { t: number; p: number; b: number }
 export interface VersionInfo {
   current: string;          // bu sayfanın sürümü
   latest: string;           // güncel sürüm
-  dir: string;              // CSV'lerin /data/<dir>/ klasörü
+  dir: string;              // CSV'lerin /data/ExecutorBTC/<dir>/ klasörü
   isLatest: boolean;
   leverage: number;
   retiredAt?: string;       // arşiv sayfasında: sürümün bırakıldığı gün

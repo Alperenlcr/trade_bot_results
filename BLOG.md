@@ -60,7 +60,7 @@ Frontmatter alanı eksik ya da tarih hatalıysa `npm run check` / `npm run build
 - Kaldıraç, risk veya getiri geçen her yazıda kısa bir **Riskler** bölümü olsun ve [risk bildirimine](/tr/yasal/risk/) link versin.
 - **Değişen rakamları yazıya yazmayın.** Getiri, AUM, takipçi sayısı her gün değişir; yazı eskir ve sitedeki panelle çelişir. Bunun yerine performans paneline link verin.
 - Ticari şartları (kâr payı oranı, referans koşulları vb.) yazıya yazmayın; değişebilirler, ilgili sayfaya/bölüme link verin.
-- Strateji hakkındaki her bilgi sitedeki metinle tutarlı olsun (`data/i18n.json` › `strategy`). Sitede olmayan bir iddia eklemeden önce doğrulayın.
+- Strateji hakkındaki her bilgi sitedeki metinle tutarlı olsun (`data/ExecutorBTC/i18n.json` › `strategy`). Sitede olmayan bir iddia eklemeden önce doğrulayın.
 
 ## 6. Görseller
 

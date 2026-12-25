@@ -1,7 +1,7 @@
 name: Update data
 
-# S&P 500 / Nasdaq-100 closes for the performance chart (data/indices/daily.csv + hourly.csv)
-# and Binance + Bybit AUM / follower counts for the hero follower card (data/binance.json, data/bybit.json).
+# S&P 500 / Nasdaq-100 closes for the performance chart (data/ExecutorBTC/indices/daily.csv + hourly.csv)
+# and Binance + Bybit AUM / follower counts for the hero follower card (data/ExecutorBTC/binance.json, data/ExecutorBTC/bybit.json).
 # Runs after the US close, before the daily trade-results push.
 on:
   schedule:
@@ -31,10 +31,10 @@ jobs:
         run: node scripts/fetch-bybit-stats.mjs # needs Chrome (preinstalled on ubuntu-latest)
         continue-on-error: true
       - run: |
-          git diff --quiet data/indices data/binance.json data/bybit.json && exit 0
+          git diff --quiet data/ExecutorBTC/indices data/ExecutorBTC/binance.json data/ExecutorBTC/bybit.json && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
-          git add data/indices data/binance.json data/bybit.json
+          git add data/ExecutorBTC/indices data/ExecutorBTC/binance.json data/ExecutorBTC/bybit.json
           git commit -m "Update data: $(date -u +%F)"
           git pull --rebase && git push
       - if: steps.indices.outcome == 'failure' || steps.binance.outcome == 'failure' || steps.bybit.outcome == 'failure'

@@ -1,5 +1,5 @@
-// Pulls the Bybit lead-trader AUM and current follower count into data/bybit.json (hero follower
-// card; loadSiteData sums it with data/binance.json). Run daily by .github/workflows/indices.yml.
+// Pulls the Bybit lead-trader AUM and current follower count into data/ExecutorBTC/bybit.json (hero follower
+// card; loadSiteData sums it with data/ExecutorBTC/binance.json). Run daily by .github/workflows/indices.yml.
 // Bybit's API sits behind Akamai bot protection that rejects plain HTTP clients (403), so the call
 // is made from inside a real headless Chrome tab after opening the leader page (sets the cookies).
 // On any error it exits non-zero without touching the existing file.
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const LEADER = encodeURIComponent('/wQF7+GkKrFNJGsT/+8rhw==');
 const PAGE = `https://www.bybit.com/copyTrade/trade-center/detail?leaderMark=${LEADER}`;
 const API = `/x-api/fapi/beehive/private/v1/pub-leader/info?leaderMark=${LEADER}`;
-const OUT = fileURLToPath(new URL('../data/bybit.json', import.meta.url));
+const OUT = fileURLToPath(new URL('../data/ExecutorBTC/bybit.json', import.meta.url));
 const PORT = 9335;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

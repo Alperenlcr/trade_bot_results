@@ -3,6 +3,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPath, languages, useTranslations } from '../i18n/utils';
+import { fillBist } from '../lib/bistPost';
 import { postAlternates, postLang, postPath, type Post } from '../lib/blog';
 
 interface Props { post: Post; posts: Post[] }
@@ -11,6 +12,8 @@ const { title, description, pubDate, updatedDate, image } = post.data;
 const lang = postLang(post);
 const t = useTranslations(lang);
 const { Content } = await render(post);
+// ExecutorBIST yazısının sayıları ve tablosu CSV'den doldurulur.
+const bistHtml = post.data.key === 'executorbist' ? fillBist(post.rendered!.html, lang) : undefined;
 const date = new Intl.DateTimeFormat(languages[lang].hreflang, { dateStyle: 'long' });
 const abs = (path: string) => new URL(path, Astro.site).href;
 
@@ -49,7 +52,7 @@ const schema = [
       <time datetime={pubDate.toISOString()}>{date.format(pubDate)}</time>
       {updatedDate && <> · {t.blog.updated}: <time datetime={updatedDate.toISOString()}>{date.format(updatedDate)}</time></>}
     </p>
-    <div class="prose mt-10"><Content /></div>
+    <div class="prose mt-10">{bistHtml ? <Fragment set:html={bistHtml} /> : <Content />}</div>
     <aside class="mt-16 border-t border-border pt-8">
       <a href={getPath(post.data.key === 'executorbist' ? 'bist' : 'btc', lang)} class="inline-block rounded-m bg-accent px-4 py-2 font-semibold text-on-accent">{t.blog.cta}</a>
       <p class="mt-6 text-sm text-text-soft">{t.footer.risk}</p>

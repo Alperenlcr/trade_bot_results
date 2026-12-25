@@ -11,7 +11,7 @@
  *    - Execute as : Me
  *    - Who has access : Anyone
  * 4. "Deploy" → URL'yi kopyalayın.
- * 5. data/config.json → "formEndpoint" alanına URL'yi yapıştırın:
+ * 5. data/ExecutorBTC/config.json → "formEndpoint" alanına URL'yi yapıştırın:
  *    "formEndpoint": "https://script.google.com/macros/s/XXX.../exec"
  *
  * Kolon sırası: Tarih | Platform | E-posta | Referrer Nick | Referrer ID | Referred Nick

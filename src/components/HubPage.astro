@@ -12,7 +12,7 @@ const { lang } = Astro.props as { lang: Lang };
 const t = useTranslations(lang);
 const url = new URL(getPath('home', lang), Astro.site).href;
 // BTC sayfasındaki 1 yıllık grafiğin başlık değeri: güncel sürümün 1y.csv'sindeki son portföy getirisi.
-const last1y = readFileSync(path.join(process.cwd(), 'data', latestVersion().dir, '1y.csv'), 'utf-8').trim().split('\n').at(-1)!;
+const last1y = readFileSync(path.join(process.cwd(), 'data', 'ExecutorBTC', latestVersion().dir, '1y.csv'), 'utf-8').trim().split('\n').at(-1)!;
 const ret = Number(last1y.split(',')[1]);
 const locale = { en: 'en-US', tr: 'tr-TR', ar: 'ar-u-nu-latn', zh: 'zh-Hans-u-nu-latn' }[lang];
 const btcReturn = (ret > 0 ? '+' : '') + ret.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';

@@ -1,6 +1,6 @@
 // Runs after `astro build`. Copies the static assets/data that live at the
 // repo root (untouched, so the daily automation that pushes updated
-// data/tables/*.csv keeps working exactly as before) into dist/, plus the
+// data/ExecutorBTC/tables/*.csv keeps working exactly as before) into dist/, plus the
 // large/lazy-fetched CSVs that are intentionally NOT embedded at build time.
 // (assets/guide/*.webp is generated into the source folder beforehand by
 // scripts/optimize-images.mjs, so the plain copy('assets') below carries it
@@ -30,9 +30,9 @@ copy('llms.txt');
 // Large / lazily-fetched tables that are NOT embedded at build time — kept
 // as static files so the client fetches them at runtime exactly like today.
 const LAZY_TABLES = ['3m.csv', '6m.csv', '1y.csv', '3y.csv', '5y.csv', 'all.csv', 'performance.csv', 'daily.csv'];
-// Her bot sürümünün klasörü (data/config.json › versions): güncel = tables, arşivler = tables_v6 …
-const cfg = JSON.parse(readFileSync(path.join(ROOT, 'data', 'config.json'), 'utf-8'));
+// Her bot sürümünün klasörü (data/ExecutorBTC/config.json › versions): güncel = tables, arşivler = tables_v6 …
+const cfg = JSON.parse(readFileSync(path.join(ROOT, 'data', 'ExecutorBTC', 'config.json'), 'utf-8'));
 const dirs = new Set([...(cfg.versions ?? []).map((v) => v.dir), 'tables']);
-for (const dir of dirs) for (const f of LAZY_TABLES) copy(path.join('data', dir, f));
-copy(path.join('data', 'indices', 'daily.csv')); // chart index lines (older history)
-copy(path.join('data', 'indices', 'hourly.csv')); // chart index lines, last 2 years
+for (const dir of dirs) for (const f of LAZY_TABLES) copy(path.join('data', 'ExecutorBTC', dir, f));
+copy(path.join('data', 'ExecutorBTC', 'indices', 'daily.csv')); // chart index lines (older history)
+copy(path.join('data', 'ExecutorBTC', 'indices', 'hourly.csv')); // chart index lines, last 2 years

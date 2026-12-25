@@ -7,7 +7,7 @@ import { exchanges } from '../data/exchanges';
 import { parseCsv, parseTs } from '../lib/csv';
 import { groupPerf } from '../lib/perf';
 
-// data/indices/daily.csv sütunları (scripts/fetch-indices.mjs üretir). Renkler global.css › .app.
+// data/ExecutorBTC/indices/daily.csv sütunları (scripts/fetch-indices.mjs üretir). Renkler global.css › .app.
 const INDICES = [
   { key: 'spx', label: 'S&P 500', color: '--spx' },
   { key: 'ndx', label: 'Nasdaq-100', color: '--ndx' },
@@ -186,7 +186,7 @@ export default class App extends React.Component<Props, State> {
     requestAnimationFrame(tick);
   }
 
-  async fetchCsv(name: string, dir = `/data/${this.ver.dir}/`): Promise<{ head: string[]; rows: string[][] }> {
+  async fetchCsv(name: string, dir = `/data/ExecutorBTC/${this.ver.dir}/`): Promise<{ head: string[]; rows: string[][] }> {
     const r = await fetch(dir + name);
     if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`); // yoksa 404 sayfası CSV diye okunurdu
     return parseCsv(await r.text());
@@ -572,8 +572,8 @@ export default class App extends React.Component<Props, State> {
     if (this.idx) return;
     // Son 2 yıl saatlik (hourly.csv), dışı günlük (daily.csv); saatlik gelmezse/eskirse günlük tamamlar.
     const [d, h] = await Promise.all([
-      this.fetchCsv('daily.csv', '/data/indices/'),
-      this.fetchCsv('hourly.csv', '/data/indices/').catch(() => ({ rows: [] as string[][] })),
+      this.fetchCsv('daily.csv', '/data/ExecutorBTC/indices/'),
+      this.fetchCsv('hourly.csv', '/data/ExecutorBTC/indices/').catch(() => ({ rows: [] as string[][] })),
     ]);
     const h0 = h.rows.length ? parseTs(h.rows[0][0]) : Infinity;
     const h1 = h.rows.length ? parseTs(h.rows[h.rows.length - 1][0]) : -Infinity;
@@ -832,7 +832,7 @@ export default class App extends React.Component<Props, State> {
       { value: liveYears + '+' + yrTxt, label: t.st_live, sub: t.st_live_sub, color: 'var(--text)' },
       { value: Math.floor(hb.years) + yrTxt, label: t.st_track, sub: hb.tradeCount + ' ' + t.st_track_sub, color: 'var(--text)' },
     ] : [0, 1, 2, 3].map(() => ({ value: '···', label: '', sub: '', color: 'var(--text-mute)' }));
-    // data/binance.json + data/bybit.json toplamı (günlük action); dosyalar yoksa kart hiç gösterilmez.
+    // data/ExecutorBTC/binance.json + data/ExecutorBTC/bybit.json toplamı (günlük action); dosyalar yoksa kart hiç gösterilmez.
     const fs = this.cfg.followerStats;
     // Kısaltma yok: tr'de compact "$103,5 B" (bin) milyar gibi okunuyordu.
     const usdFmt = { maximumFractionDigits: 0 } as const;

@@ -7,13 +7,13 @@ Astro + bot-ui geçişinden kalan, kod dışında yapılması gereken işler.
 - [ ] **İletişim adresi** — `info@executortrading.com` (`src/data/contact.ts`). CTA'da açık yazılı + "Kopyala"
       düğmesi (mailto işleyicisi olmayan tarayıcılar boş sekme açıyor); header'daki "Contact Us" iletişim formunu açar (`#contact`).
 - [ ] **İletişim formu (Apps Script güncellemesi — Alperen)** — CTA'daki "Mesaj gönder" formu referans formuyla aynı
-      uç noktaya (`data/config.json` › `referral.formEndpoint`) `type: 'contact'` ile gidiyor. Script güncellenmeden
+      uç noktaya (`data/ExecutorBTC/config.json` › `referral.formEndpoint`) `type: 'contact'` ile gidiyor. Script güncellenmeden
       canlıya çıkarsa mesajlar referans tablosuna yanlış satır olarak düşer, bu yüzden **önce**: Sheet › Extensions ›
       Apps Script › kodu `google-apps-script.js` ile değiştir → Deploy › Manage deployments › mevcut dağıtım › Edit ›
       Version: **New version** (URL aynı kalır) → Gmail ile gönderme iznini onayla. Test: formdan mesaj gönder →
       `info@executortrading.com`'a mail gelmeli (Yanıtla ziyaretçiye gider), tabloda "İletişim" sayfasında satır olmalı.
       Mail, script'in sahibi olan Google hesabından gönderilir; günlük sınır ~100.
-- [ ] **Arapça ve Çince metinler** — `data/i18n.json` (dashboard) içindeki ar/zh çevirileri
+- [ ] **Arapça ve Çince metinler** — `data/ExecutorBTC/i18n.json` (dashboard) içindeki ar/zh çevirileri
       makine/yapay zekâ çevirisi; anadili olan birine okut.
 - [ ] **Microsoft Clarity** (ısı haritası) — clarity.microsoft.com'da proje aç, proje ID'sini
       repo › Settings › Secrets and variables › Actions › **Variables**'a `PUBLIC_CLARITY_ID` adıyla ekle,
@@ -65,15 +65,15 @@ adresi (`src/data/contact.ts`) güncellendi. Canonical, hreflang, OG ve sitemap 
 ## Takipçi kartı (Binance + Bybit)
 
 - [ ] **İlk çalışma** — Actions › "Update data" › Run workflow; `fetch-binance-stats` adımı yeşil olmalı.
-      Değerler `data/binance.json`'a yazılır (AUM → "Assets under management", `currentCopyCount` →
+      Değerler `data/ExecutorBTC/binance.json`'a yazılır (AUM → "Assets under management", `currentCopyCount` →
       "Current copy traders"). Kaynak: Binance'in lead trader sayfasının kullandığı halka açık
       `bapi/.../lead-portfolio/detail` uç noktası (resmi API değil, habersiz değişebilir).
 - [ ] **ABD IP engeli riski** — Binance ABD'den gelen istekleri engelleyebilir (HTTP 451/403) ve GitHub
       Actions sunucuları ABD'de. Adım kırmızı olursa: `node scripts/fetch-binance-stats.mjs` komutunu
       x günlük otomasyonuna ekletin (Türkiye'den çalışıyorsa sorun olmaz). Son başarılı değer
-      sitede kalır; `data/binance.json` silinirse kart gizlenir.
+      sitede kalır; `data/ExecutorBTC/binance.json` silinirse kart gizlenir.
 - [ ] **Bybit ilk çalışma** — aynı workflow'da `fetch-bybit-stats` adımı yeşil olmalı. Değerler
-      `data/bybit.json`'a yazılır (`aumE8 / 1e8` → sermaye, `currentFollowerCount` → takipçi); sitede
+      `data/ExecutorBTC/bybit.json`'a yazılır (`aumE8 / 1e8` → sermaye, `currentFollowerCount` → takipçi); sitede
       Binance ile **toplamı** gösterilir. Şu an Bybit'te ikisi de 0.
 - [ ] **Bybit bot koruması riski** — Bybit'in API'si Akamai arkasında; düz HTTP isteğini 403 ile
       reddediyor, bu yüzden script headless Chrome'da önce lider sayfasını açıp isteği sayfanın içinden
@@ -91,7 +91,7 @@ adresi (`src/data/contact.ts`) güncellendi. Canonical, hreflang, OG ve sitemap 
 ## Endeks verisi (S&P 500 / Nasdaq-100)
 
 - [ ] **Action'ın ilk çalışması** — push sonrası GitHub › Actions › "Update data" › Run workflow.
-      Yeşil bitmeli; FRED'de yeni kapanış varsa `data/indices/daily.csv` commit'i atılır.
+      Yeşil bitmeli; FRED'de yeni kapanış varsa `data/ExecutorBTC/indices/daily.csv` commit'i atılır.
       Repo › Settings › Actions › General › Workflow permissions "Read and write" olmalı.
 - [ ] **Kullanım koşulları** — veri FRED'den çekiliyor ama S&P 500 (S&P Dow Jones Indices) ve
       Nasdaq-100 (Nasdaq) serileri kendi sahiplerinin telif koşullarına tabi. Ticari bir sitede
@@ -99,7 +99,7 @@ adresi (`src/data/contact.ts`) güncellendi. Canonical, hreflang, OG ve sitemap 
       `scripts/fetch-indices.mjs` değişir).
 - [ ] **FRED erişimi** — FRED kaynağı kısıtlarsa action kırmızı olur; mevcut CSV korunur, grafikte
       çizgiler son başarılı güne kadar gider. Birkaç gün üst üste kırmızıysa bak.
-- [ ] **Yahoo saatlik veri** — son 2 yılın saatlik kapanışları (`data/indices/hourly.csv`) Yahoo Finance'in
+- [ ] **Yahoo saatlik veri** — son 2 yılın saatlik kapanışları (`data/ExecutorBTC/indices/hourly.csv`) Yahoo Finance'in
       resmi olmayan API'sinden geliyor. Yahoo bulut IP'lerini zaman zaman engeller; ilk action loglarında
       `hourly.csv: N rows` satırını gör. Gelmezse dosya eski haliyle kalır ve grafik sonraki günleri
       günlük kapanışla tamamlar (kısa aralıklarda basamaklı görünüm geri gelir) — birkaç gün kırmızıysa bak.
@@ -114,7 +114,7 @@ adresi (`src/data/contact.ts`) güncellendi. Canonical, hreflang, OG ve sitemap 
       16.09.2026 → 597,9 $ / 598,3 $) ama 2018'den başlatınca fark büyüyor. x'e sor: hangisi doğru,
       fark nereden geliyor (mum başlangıcı/kapanışı, fonlama ücreti, farklı backtest sürümü?).
       Site şu an grafik, hero istatistikleri ve hesaplayıcı için **`all.csv`** kullanıyor.
-- [ ] **Kâr payı oranı** — `data/config.json` › `calculator`: `deductProfitShare` (true/false) kâr payının
+- [ ] **Kâr payı oranı** — `data/ExecutorBTC/config.json` › `calculator`: `deductProfitShare` (true/false) kâr payının
       düşülüp düşülmeyeceğini, `profitSharePct` oranı belirler (şu an 10; Bybit profilinde %10
       görünüyor). Binance'teki oranı kontrol et; farklıysa ortak bir oran seç ya da metni güncelle.
       Kâr payı high-water mark ile her veri noktasında (8 saatte bir) kesiliyor; borsaların günlük
@@ -152,7 +152,7 @@ adresi (`src/data/contact.ts`) güncellendi. Canonical, hreflang, OG ve sitemap 
 - **Ana sayfa sırası:** karşılama → performans → hesaplayıcı → strateji → işlemler → analiz → SSS →
   rehber (3 adımda başla → Binance ekran görüntüleri → videolar → referans) → CTA. "Neden Executor Trade?" bölümü (Features) ve "fonların kontrolü" (Trust) kaldırıldı;
   HowItWorks `HomePage.astro`'da isimli slot (`slot="how"`) olarak React adasına geçiyor, `renderGuide` başlığın altına koyuyor.
-- **Sosyal medya (X, TikTok, Threads, YouTube):** hesaplar açılınca adresleri `data/config.json` › `social`'a yaz.
+- **Sosyal medya (X, TikTok, Threads, YouTube):** hesaplar açılınca adresleri `data/ExecutorBTC/config.json` › `social`'a yaz.
   Footer'da ikon olarak çıkar (boş olanlar gizli) ve Organization şemasındaki `sameAs`'e otomatik girer.
 - **Analiz tablosundaki "en kötü" / "en iyi" tarih aralıkları** `performance.csv`'de yok; tarayıcı aynı getiriyi veren
   pencereyi bulup gösteriyor (mevcut verinin tamamında birebir eşleşiyor). İki değer farklı kaynaktan hesaplanıyor:
@@ -167,7 +167,7 @@ adresi (`src/data/contact.ts`) güncellendi. Canonical, hreflang, OG ve sitemap 
 
 ## Yeni bot sürümüne geçiş (v7 → v8 …)
 
-1. `data/tables` klasörünü `data/tables_v7` olarak kopyala (bundan sonra elleme, donmuş arşiv olur).
-2. `data/config.json › versions` içinde v7 satırını `{ "id": "v7", "leverage": 3, "dir": "tables_v7", "retiredAt": "YYYY-AA-GG" }` yap.
+1. `data/ExecutorBTC/tables` klasörünü `data/ExecutorBTC/tables_v7` olarak kopyala (bundan sonra elleme, donmuş arşiv olur).
+2. `data/ExecutorBTC/config.json › versions` içinde v7 satırını `{ "id": "v7", "leverage": 3, "dir": "tables_v7", "retiredAt": "YYYY-AA-GG" }` yap.
 3. Sona `{ "id": "v8", "leverage": N, "dir": "tables", "liveFrom": "YYYY-AA-GG" }` ekle (tarih = geçiş günü, retiredAt ile aynı; `leverage` = o sürümün kaldıracı, işlem tablosu rozetinde ve metinlerde `{lev}` olarak görünür).
-4. Bot `data/tables`'a yazmaya devam eder; kod değişikliği gerekmez. Arşiv sayfaları `/btc/v7/`, `/tr/btc/v7/` … adreslerinde yayınlanır.
+4. Bot `data/ExecutorBTC/tables`'a yazmaya devam eder; kod değişikliği gerekmez. Arşiv sayfaları `/btc/v7/`, `/tr/btc/v7/` … adreslerinde yayınlanır.

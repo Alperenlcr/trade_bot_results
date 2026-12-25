@@ -22,7 +22,7 @@ function url(loc: string, alternates: Partial<Record<Lang, string>>, changefreq:
 
 // Generated at build time (not a static file) so <lastmod> reflects the
 // actual build date — meaningful here because the daily data-update
-// automation triggers a rebuild every time it pushes to data/tables/*.csv.
+// automation triggers a rebuild every time it pushes to data/ExecutorBTC/tables/*.csv.
 // Home and ExecutorBTC carry the build date, the blog index its newest post's date, posts
 // their own (updated) date; other pages don't change on data pushes.
 export const GET: APIRoute = async () => {
