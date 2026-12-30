@@ -7,6 +7,10 @@
     "title": "ExecutorBTC — Executor Trading",
     "description": "ExecutorBTC, algoritmik BTC stratejisinin işlemlerini gerçek zamanlı ve şeffaf şekilde Binance veya Bybit hesabına yansıtan copy-trading botudur."
   },
+  "gold": {
+    "title": "ExecutorGOLD — Executor Trading",
+    "description": "ExecutorGOLD, algoritmik altın stratejisinin işlemlerini gerçek zamanlı ve şeffaf şekilde Binance veya Bybit hesabına yansıtan copy-trading botudur."
+  },
   "hub": {
     "eyebrow": "Stratejilerimiz",
     "title": "Piyasanı seç",
@@ -160,6 +164,10 @@
           "body": "Bitcoin için trend takipli stratejimizdir ve Binance ile Bybit'in copy trading sistemlerinden takip edilebilir. Yalnızca BTC işlemi yapar, v6'da 2x, v7'de 3x kaldıraç kullanır ve işlem sıklığını düşük tutarak büyük hareketleri yakalamayı hedefler."
         },
         {
+          "title": "ExecutorGOLD",
+          "body": "Altın için trend takipli stratejimizdir ve Binance ile Bybit'in copy trading sistemlerinden takip edilebilir. Yalnızca altın (PAXG/USDT) futures işlemi yapar ve 3x kaldıraç kullanır. 2025 sonlarından beri canlıda çalışıyor; yayınlanan geçmişin öncesi geriye dönük testtir (backtest)."
+        },
+        {
           "title": "ExecutorBIST",
           "body": "Borsa İstanbul'da her ay başında bir hisse sepeti seçen stratejimizdir. Yalnızca spot piyasada çalışır, kaldıraç kullanmaz. Aylık üyelik yakında açılacak; üyelere seçilen hisseler her ayın başında e-posta ile bildirilecek."
         },
@@ -173,7 +181,7 @@
         },
         {
           "title": "Sırada ne var?",
-          "body": "Sırada altın için ExecutorGOLD var. Mevcut stratejilerimizi geliştirmeye devam ediyoruz; altcoinler için de yeni stratejiler planlanıyor."
+          "body": "Mevcut stratejilerimizi geliştirmeye devam ediyoruz; altcoinler için de yeni stratejiler planlanıyor."
         }
       ]
     },
@@ -187,7 +195,7 @@
       "sections": [
         {
           "title": "Yatırım tavsiyesi değildir",
-          "body": "Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; yatırım, finans veya vergi tavsiyesi değildir. ExecutorBTC'yi takip etme kararı tamamen sana aittir; gerekirse bağımsız danışmanlık al."
+          "body": "Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; yatırım, finans veya vergi tavsiyesi değildir. ExecutorBTC'yi veya ExecutorGOLD'u takip etme kararı tamamen sana aittir; gerekirse bağımsız danışmanlık al."
         },
         {
           "title": "Piyasa riski",
@@ -195,11 +203,11 @@
         },
         {
           "title": "Kaldıraç ve likidasyon",
-          "body": "Kaldıraç hem kazancı hem kaybı büyütür. Açık pozisyonun aleyhine sert bir hareket likidasyona ve teminatın kaybına yol açabilir. Önerilen kaldıraç v6'da 2x, v7'de 3x'tir; daha yüksek kaldıraç bu riski belirgin şekilde artırır."
+          "body": "Kaldıraç hem kazancı hem kaybı büyütür. Açık pozisyonun aleyhine sert bir hareket likidasyona ve teminatın kaybına yol açabilir. Önerilen kaldıraç ExecutorBTC v6'da 2x, v7'de 3x, ExecutorGOLD'da 3x'tir; daha yüksek kaldıraç bu riski belirgin şekilde artırır."
         },
         {
           "title": "Strateji riski",
-          "body": "ExecutorBTC, geçmiş veriyle geliştirilip test edilmiş algoritmik bir stratejidir. Piyasa koşulları değişebilir; geçmişte işe yarayan bir strateji gelecekte düşük performans gösterebilir veya zarar edebilir. Geçmiş performans gelecekteki sonuçların garantisi değildir."
+          "body": "ExecutorBTC ve ExecutorGOLD, geçmiş veriyle geliştirilip test edilmiş algoritmik stratejilerdir. Piyasa koşulları değişebilir; geçmişte işe yarayan bir strateji gelecekte düşük performans gösterebilir veya zarar edebilir. Geçmiş performans gelecekteki sonuçların garantisi değildir."
         },
         {
           "title": "Senin sonucun farklı olabilir",

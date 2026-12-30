@@ -1,0 +1,5 @@
+{
+  "versions": [
+    { "id": "v1", "leverage": 3, "dir": "tables" }
+  ]
+}

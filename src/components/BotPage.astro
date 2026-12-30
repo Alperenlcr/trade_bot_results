@@ -3,26 +3,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import App from './App';
 import HowItWorks from './sections/HowItWorks.astro';
 import { loadSiteData } from '../lib/loadSiteData';
+import { bots, type BotKey } from '../data/products';
 import { getPath, languages, useTranslations, type Lang } from '../i18n/utils';
 
-const { lang, version } = Astro.props as { lang: Lang; version?: string };
+const { lang, bot, version } = Astro.props as { lang: Lang; bot: BotKey; version?: string };
 const t = useTranslations(lang);
-const url = new URL(getPath('btc', lang, version), Astro.site).href;
+const url = new URL(getPath(bot, lang, version), Astro.site).href;
 
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Executor Trading', url, inLanguage: languages[lang].hreflang },
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'ExecutorBTC',
+    name: bots[bot].name,
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Web',
-    description: t.btc.description,
+    description: t[bot].description,
   },
 ];
 ---
-<BaseLayout lang={lang} route="btc" title={t.btc.title} description={t.btc.description} schema={schema} version={version} noindex={!!version}>
-  <App client:load locale={lang} initialData={loadSiteData(lang, version)}>
-    <HowItWorks slot="how" lang={lang} />
+<BaseLayout lang={lang} route={bot} title={t[bot].title} description={t[bot].description} schema={schema} version={version} noindex={!!version}>
+  <App client:load locale={lang} initialData={loadSiteData(lang, bot, version)}>
+    <HowItWorks slot="how" lang={lang} name={bots[bot].name} />
   </App>
 </BaseLayout>

@@ -36,13 +36,13 @@ npm run preview   # üretilen dist/'i yerel olarak sun
 │   └── components/
 │       ├── App.tsx                # dashboard adası (grafik, tablolar, SSS, rehber, referral formu)
 │       ├── HubPage.astro          # ana sayfa: ürün seçimi (BTC / BIST / GOLD)
-│       ├── BtcPage.astro          # /btc/: App + sections/HowItWorks
+│       ├── BotPage.astro          # /btc/ ve /gold/: App + sections/HowItWorks
 │       └── styleUtil.ts           # inline CSS string → React style objesi yardımcı fonksiyonu
 ├── scripts/copy-static.mjs        # build sonrası assets/, robots.txt, sitemap.xml, llms.txt
 │                                   #   ve lazy-fetch edilen büyük CSV'leri dist/'e kopyalar
 ├── scripts/fetch-indices.mjs      # S&P 500 + Nasdaq-100: FRED günlük → daily.csv, Yahoo saatlik (son 2 yıl) → hourly.csv
-├── scripts/fetch-binance-stats.mjs # Binance AUM + takipçi sayısı → data/ExecutorBTC/binance.json (takipçi kartı)
-├── scripts/fetch-bybit-stats.mjs  # Bybit AUM + takipçi sayısı → data/ExecutorBTC/bybit.json (headless Chrome ile)
+├── scripts/fetch-binance-stats.mjs # Binance AUM + takipçi sayısı → data/<bot>/binance.json (takipçi kartı)
+├── scripts/fetch-bybit-stats.mjs  # Bybit AUM + takipçi sayısı → data/<bot>/bybit.json (headless Chrome ile)
 ├── .github/workflows/indices.yml  # üç fetch script'ini her gün 01:30 UTC'de çalıştırıp commit'ler
 ├── .github/workflows/deploy.yml   # build + GitHub Pages yayını (main push'u ve Update data sonrası)
 ├── assets/
@@ -60,7 +60,7 @@ npm run preview   # üretilen dist/'i yerel olarak sun
     │       ├── trades.csv                                    # tüm işlem geçmişi
     │       └── performance.csv                               # rolling-window analiz tablosu
     ├── ExecutorBIST/tables/monthly.csv  # aylık hisse seçimleri + getiriler (elle güncellenir; /bist/ ve ana sayfa)
-    └── ExecutorGOLD/                    # henüz boş
+    └── ExecutorGOLD/                    # tables/ (bot günceller), config.json, i18n.json (BTC'den farklı metinler)
 ```
 
 `google-apps-script.js` siteye dahil değildir — `data/ExecutorBTC/config.json`'daki `referral.formEndpoint`'in işaret ettiği, ayrı olarak Google Apps Script'e deploy edilmiş referral-form backend'inin kaynak kodudur.

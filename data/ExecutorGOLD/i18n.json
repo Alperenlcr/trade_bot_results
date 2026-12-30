@@ -1,0 +1,262 @@
+{
+ "en": {
+  "hero_badge": "Live · Gold futures · {lev}x leverage",
+  "hero_title": "An algorithmic strategy that watches the GOLD market for you, 24/7.",
+  "hero_sub": "ExecutorGOLD is a trend-following system built to capture major moves while keeping losses small. Every chart, trade and analysis below is based on historical price data: a backtest, plus live running since late 2025 - verify it yourself.",
+  "perf_title": "Portfolio return & gold comparison",
+  "compare_btc": "Gold",
+  "legend_portfolio": "ExecutorGOLD",
+  "legend_btc": "Gold (Buy & Hold)",
+  "calc_btc": "Gold buy & hold",
+  "trades_sub": "Every position of the strategy, backtest and live - nothing hidden. Filter by date range for your own review.",
+  "an_btc": "Gold, same period",
+  "str_title": "How ExecutorGOLD works",
+  "strategy": [
+   {
+    "t": "Trend-following system",
+    "b": "ExecutorGOLD is a trend-following bot trading gold. It aims to capture major market moves while keeping losses small. Historically only about one in three trades is profitable; the average winning trade is several times larger than the average losing one."
+   },
+   {
+    "t": "{lev}x leverage, gold only",
+    "b": "The system only trades gold (PAXG/USDT) futures and typically uses {lev}x leverage. The figures assume 100% capital usage and do not include commissions or funding fees."
+   },
+   {
+    "t": "Rule-based, fully automated",
+    "b": "Entries and exits follow fixed rules; there is no emotional or manual intervention. The system makes the same decision every time it sees the same market conditions."
+   },
+   {
+    "t": "Honest about risk",
+    "b": "No strategy is risk-free. The history includes a drawdown of roughly 40%; past performance does not guarantee future results. Only trade with capital you can afford to risk."
+   }
+  ],
+  "cta_title": "Diversify your portfolio with ExecutorGOLD",
+  "faq": [
+   {
+    "q": "Who should invest?",
+    "a": "It suits those who can think long term and want to diversify their portfolio with a gold strategy, using capital that will not be needed in the short term. Individual results depend on when you start following: a follower who joins at a bad moment and leaves early may make a loss."
+   },
+   {
+    "q": "Who shouldn't invest?",
+    "a": "It may not suit investors looking for short-term gains. Most trades close with a small loss and the result comes from fewer large moves, so the expected performance may not show over a few weeks or months."
+   },
+   {
+    "q": "What are the risks?",
+    "a": "The strategy was developed on historical data and has been running live since late 2025. The published results combine a backtest, which is a simulation, with the live period; they exclude commissions and funding fees. The history includes a drawdown of roughly 40%. Market dynamics can change."
+   },
+   {
+    "q": "Is my money safe?",
+    "a": "In copy trading, your assets are held in your own account and only you have access. The system only copies opened and closed trades. You can set additional limits, such as allowing gold (PAXGUSDT) trades only and a maximum of {lev}x leverage. Leveraged trading can still lose money."
+   },
+   {
+    "q": "How long has it been live?",
+    "a": "ExecutorGOLD has been running live since late 2025. The history on this page before that is a backtest."
+   },
+   {
+    "q": "Can I set my own leverage?",
+    "a": "Yes. Platforms let users apply the leverage they choose. However, the recommended leverage is {lev}x, and anything above {max}x is not recommended."
+   },
+   {
+    "q": "What is profit share?",
+    "a": "Copy-trading platforms pass a portion of followers' profits to the strategy manager. This rate is usually at least 10%, and the system uses this standard rate. Nothing is deducted in periods without profit."
+   }
+  ],
+  "st_live_value": "New",
+  "st_live": "Live use",
+  "st_live_sub": "Running live since late 2025"
+ },
+ "tr": {
+  "hero_badge": "Canlı · Altın futures · {lev}x kaldıraç",
+  "hero_title": "ALTIN piyasasını sizin için 7/24 takip eden algoritmik bir strateji.",
+  "hero_sub": "ExecutorGOLD, büyük trendleri yakalamayı ve kayıpları küçük tutmayı hedefleyen bir trend-takip sistemidir. Aşağıdaki tüm grafikler, işlemler ve analizler geçmiş fiyat verisine dayanır: geriye dönük test (backtest) ve 2025 sonlarından itibaren canlı dönem - kendiniz inceleyin.",
+  "perf_title": "Portföy getirisi & altın karşılaştırması",
+  "compare_btc": "Altın",
+  "legend_portfolio": "ExecutorGOLD",
+  "legend_btc": "Altın (Al-Tut)",
+  "calc_btc": "Altın al-tut",
+  "trades_sub": "Stratejinin backtest ve canlıdaki her pozisyonu - gizlenen hiçbir şey yok. Özel inceleme için tarih aralığı seçin.",
+  "an_btc": "Aynı dönemde altın",
+  "str_title": "ExecutorGOLD nasıl çalışır?",
+  "strategy": [
+   {
+    "t": "Trend-takip sistemi",
+    "b": "ExecutorGOLD, altın üzerinde çalışan bir trend-takip botudur. Büyük piyasa hareketlerini yakalamayı hedeflerken kayıpları küçük tutar. Tarihsel olarak işlemlerin yalnızca yaklaşık üçte biri kârlıdır; ortalama kazanan işlem, ortalama kaybeden işlemin birkaç katı büyüklüktedir."
+   },
+   {
+    "t": "{lev}x kaldıraç, yalnızca altın",
+    "b": "Sistem sadece altın (PAXG/USDT) futures işlemi yapar ve genellikle {lev}x kaldıraç kullanır. Rakamlar %100 sermaye kullanımını varsayar; komisyon ve funding ücretlerini içermez."
+   },
+   {
+    "t": "Kuralları belli, tamamen otomatik",
+    "b": "Girişler ve çıkışlar sabit kurallarla verilir; duygusal ya da elle müdahale yok. Sistem aynı piyasa koşulunda her zaman aynı kararı verir."
+   },
+   {
+    "t": "Dürüst risk",
+    "b": "Hiçbir strateji risksiz değildir. Geçmişte yaklaşık %40'lık bir düşüş dönemi vardır; geçmiş performans geleceği garanti etmez. Yalnızca risk alabileceğiniz sermaye ile işlem yapın."
+   }
+  ],
+  "cta_title": "ExecutorGOLD ile portföyünüzü çeşitlendirin",
+  "faq": [
+   {
+    "q": "Kimler yatırım yapmalı?",
+    "a": "Uzun vadeli düşünebilen ve kısa vadede ihtiyaç duymayacağı sermayeyle portföyünü bir altın stratejisiyle çeşitlendirmek isteyenler için uygundur. Bireysel sonuçlar takibe başlanan zamana göre değişir: kötü bir anda katılıp erken ayrılan bir takipçi zarar edebilir."
+   },
+   {
+    "q": "Kimler yatırım yapmamalı?",
+    "a": "Kısa vadeli kazanç hedefleyen yatırımcılar için uygun olmayabilir. İşlemlerin çoğu küçük zararla kapanır, sonuç daha az sayıdaki büyük hareketten gelir; birkaç haftalık/aylık sürelerde beklenen performans görülmeyebilir."
+   },
+   {
+    "q": "Riski nedir?",
+    "a": "Strateji geçmiş veriyle geliştirildi ve 2025 sonlarından beri canlıda çalışıyor. Yayınlanan sonuçlar, bir simülasyon olan backtest ile canlı dönemi birlikte içerir; komisyon ve funding ücretleri dahil değildir. Geçmişte yaklaşık %40'lık bir düşüş dönemi vardır. Piyasa dinamikleri değişebilir."
+   },
+   {
+    "q": "Param güvende mi?",
+    "a": "Copy trading'de varlıklarınız kendi hesabınızda tutulur ve erişim yalnızca sizindir. Sistem yalnızca açılan/kapatılan işlemleri kopyalar. Yalnızca altın (PAXGUSDT) işlemine izin vermek ve maksimum {lev}x kaldıraç gibi ek sınırlar tanımlayabilirsiniz. Kaldıraçlı işlemlerde yine de para kaybedebilirsiniz."
+   },
+   {
+    "q": "Ne kadar süredir canlıda?",
+    "a": "ExecutorGOLD 2025 sonlarından beri canlıda çalışıyor. Bu sayfada ondan önceki geçmiş backtesttir."
+   },
+   {
+    "q": "Kendi kaldıraç oranımı belirleyebilir miyim?",
+    "a": "Evet. Platformlar kullanıcıların kendi belirlediği kaldıraç oranını kullanmasına izin verir. Fakat tavsiye edilen kaldıraç oranı {lev}x'tir ve {max}x üzeri tavsiye edilmez."
+   },
+   {
+    "q": "Profit Share nedir?",
+    "a": "Copy trading platformları, takipçilerin elde ettiği kârın bir kısmını strateji yöneticisine aktarır. Bu oran genellikle minimum %10'dur ve sistem bu standart oranı kullanır. Kâr edilmediği dönemlerde kesinti uygulanmaz."
+   }
+  ],
+  "st_live_value": "Yeni",
+  "st_live": "Canlı kullanımda",
+  "st_live_sub": "2025 sonlarından beri canlıda"
+ },
+ "ar": {
+  "hero_badge": "مباشر · عقود الذهب الآجلة · رافعة {lev}x",
+  "hero_title": "استراتيجية خوارزمية تراقب سوق الذهب نيابةً عنك على مدار الساعة.",
+  "hero_sub": "ExecutorGOLD نظام لتتبّع الاتجاه صُمم لالتقاط الحركات الكبيرة مع إبقاء الخسائر صغيرة. كل الرسوم والصفقات والتحليلات أدناه تستند إلى بيانات أسعار تاريخية: اختبار رجعي (backtest) إضافةً إلى التشغيل المباشر منذ أواخر 2025 - تحقّق بنفسك.",
+  "perf_title": "عائد المحفظة ومقارنته بالذهب",
+  "compare_btc": "الذهب",
+  "legend_portfolio": "ExecutorGOLD",
+  "legend_btc": "الذهب (شراء واحتفاظ)",
+  "calc_btc": "شراء الذهب والاحتفاظ",
+  "trades_sub": "كل صفقات الاستراتيجية، في الاختبار الرجعي والتشغيل المباشر - دون إخفاء. رشّح حسب التاريخ لمراجعتها بنفسك.",
+  "an_btc": "الذهب في الفترة نفسها",
+  "str_title": "كيف يعمل ExecutorGOLD؟",
+  "strategy": [
+   {
+    "t": "نظام لتتبّع الاتجاه",
+    "b": "ExecutorGOLD بوت لتتبّع الاتجاه يتداول الذهب. يهدف إلى التقاط حركات السوق الكبيرة مع إبقاء الخسائر صغيرة. تاريخياً لا تربح سوى صفقة من كل ثلاث تقريباً، ومتوسط الصفقة الرابحة أكبر بعدة أضعاف من متوسط الخاسرة."
+   },
+   {
+    "t": "رافعة {lev}x، الذهب فقط",
+    "b": "يتداول النظام عقود الذهب الآجلة (PAXG/USDT) فقط ويستخدم عادةً رافعة {lev}x. تفترض الأرقام استخدام 100% من رأس المال ولا تشمل العمولات ولا رسوم التمويل."
+   },
+   {
+    "t": "قواعد واضحة وآلي بالكامل",
+    "b": "الدخول والخروج وفق قواعد ثابتة، دون تدخل عاطفي أو يدوي. يتخذ النظام القرار نفسه كلما تكررت ظروف السوق."
+   },
+   {
+    "t": "صراحة بشأن المخاطر",
+    "b": "لا توجد استراتيجية بلا مخاطر. يتضمن السجل تراجعاً يقارب 40%، والأداء السابق لا يضمن النتائج المستقبلية. تداوَل فقط برأس مال تتحمل خسارته."
+   }
+  ],
+  "cta_title": "نوّع محفظتك مع ExecutorGOLD",
+  "faq": [
+   {
+    "q": "من ينبغي له الاستثمار؟",
+    "a": "يناسب من يفكر على المدى الطويل ويريد تنويع محفظته باستراتيجية للذهب، برأس مال لا يحتاج إليه قريباً. تختلف النتائج بحسب وقت بدء المتابعة: من ينضم في توقيت سيئ ويغادر مبكراً قد يخسر."
+   },
+   {
+    "q": "من لا ينبغي له الاستثمار؟",
+    "a": "قد لا يناسب من يبحث عن ربح قصير الأجل. تُغلق أغلب الصفقات بخسارة صغيرة وتأتي النتيجة من عدد أقل من الحركات الكبيرة، وقد لا يظهر الأداء المتوقع خلال أسابيع أو أشهر قليلة."
+   },
+   {
+    "q": "ما المخاطر؟",
+    "a": "طُوّرت الاستراتيجية على بيانات تاريخية وتعمل مباشرةً منذ أواخر 2025. تجمع النتائج المنشورة بين اختبار رجعي، وهو محاكاة، والفترة المباشرة، ولا تشمل العمولات ولا رسوم التمويل. يتضمن السجل تراجعاً يقارب 40%. قد تتغير ديناميكيات السوق."
+   },
+   {
+    "q": "هل أموالي آمنة؟",
+    "a": "في نسخ التداول تبقى أصولك في حسابك ولا يصل إليها غيرك. ينسخ النظام فتح الصفقات وإغلاقها فقط. يمكنك وضع حدود إضافية، مثل السماح بتداول الذهب (PAXGUSDT) فقط ورافعة قصوى {lev}x. ومع ذلك قد تخسر المال في التداول بالرافعة."
+   },
+   {
+    "q": "منذ متى يعمل مباشرةً؟",
+    "a": "يعمل ExecutorGOLD مباشرةً منذ أواخر 2025. ما يسبق ذلك في هذه الصفحة اختبار رجعي."
+   },
+   {
+    "q": "هل يمكنني تحديد الرافعة بنفسي؟",
+    "a": "نعم، تتيح المنصات اختيار الرافعة. لكن الرافعة الموصى بها {lev}x، ولا يُنصح بتجاوز {max}x."
+   },
+   {
+    "q": "ما هي حصة الأرباح؟",
+    "a": "تحوّل منصات نسخ التداول جزءاً من أرباح المتابعين إلى مدير الاستراتيجية، وتكون النسبة عادةً 10% على الأقل، ويستخدم النظام هذه النسبة. لا يُقتطع شيء في فترات عدم الربح."
+   }
+  ],
+  "st_live_value": "جديد",
+  "st_live": "قيد التشغيل المباشر",
+  "st_live_sub": "يعمل مباشرةً منذ أواخر 2025"
+ },
+ "zh": {
+  "hero_badge": "实盘 · 黄金合约 · {lev} 倍杠杆",
+  "hero_title": "一套为您 24/7 盯住黄金市场的算法策略。",
+  "hero_sub": "ExecutorGOLD 是一套趋势跟踪系统，旨在捕捉大行情、控制小亏损。以下所有图表、交易和分析均基于历史价格数据：回测，以及 2025 年末以来的实盘，欢迎自行查验。",
+  "perf_title": "组合收益与黄金对比",
+  "compare_btc": "黄金",
+  "legend_portfolio": "ExecutorGOLD",
+  "legend_btc": "黄金（买入持有）",
+  "calc_btc": "黄金买入持有",
+  "trades_sub": "策略在回测和实盘中的每一笔持仓，毫无隐藏。可按日期范围筛选查看。",
+  "an_btc": "同期黄金",
+  "str_title": "ExecutorGOLD 如何运作",
+  "strategy": [
+   {
+    "t": "趋势跟踪系统",
+    "b": "ExecutorGOLD 是交易黄金的趋势跟踪机器人，旨在捕捉大行情、控制小亏损。历史上仅约三分之一的交易盈利，但平均盈利交易是平均亏损交易的数倍。"
+   },
+   {
+    "t": "{lev} 倍杠杆，仅做黄金",
+    "b": "系统只交易黄金（PAXG/USDT）合约，通常使用 {lev} 倍杠杆。数据假设使用 100% 资金，且不含手续费和资金费率。"
+   },
+   {
+    "t": "规则明确，全自动",
+    "b": "进出场遵循固定规则，没有情绪或人工干预。相同的市场条件下，系统总是做出相同的决定。"
+   },
+   {
+    "t": "坦诚面对风险",
+    "b": "没有任何策略是无风险的。历史中曾出现约 40% 的回撤；过往业绩不代表未来表现。请只用您能承受损失的资金交易。"
+   }
+  ],
+  "cta_title": "用 ExecutorGOLD 分散您的投资组合",
+  "faq": [
+   {
+    "q": "适合谁投资？",
+    "a": "适合能够长期思考、希望用短期内不需要的资金通过黄金策略分散组合的人。个人结果取决于开始跟单的时间：在不利时点加入又过早退出的跟单者可能亏损。"
+   },
+   {
+    "q": "不适合谁投资？",
+    "a": "可能不适合追求短期收益的投资者。多数交易以小幅亏损结束，收益来自少数大行情，因此数周或数月内未必能看到预期表现。"
+   },
+   {
+    "q": "有哪些风险？",
+    "a": "该策略基于历史数据开发，自 2025 年末起实盘运行。公开结果包含回测（即模拟）和实盘阶段，且不含手续费和资金费率。历史中曾出现约 40% 的回撤。市场状况可能变化。"
+   },
+   {
+    "q": "我的资金安全吗？",
+    "a": "跟单时资产保存在您自己的账户中，只有您能动用。系统仅复制开仓和平仓。您可以设置额外限制，例如仅允许黄金（PAXGUSDT）交易、最高 {lev} 倍杠杆。杠杆交易仍可能亏损。"
+   },
+   {
+    "q": "实盘运行多久了？",
+    "a": "ExecutorGOLD 自 2025 年末起实盘运行。本页在此之前的历史为回测。"
+   },
+   {
+    "q": "可以自己设定杠杆吗？",
+    "a": "可以，平台允许自行选择杠杆。但建议使用 {lev} 倍，不建议超过 {max} 倍。"
+   },
+   {
+    "q": "什么是利润分成？",
+    "a": "跟单平台会将跟单者利润的一部分分给策略管理者，比例通常至少为 10%，本系统采用该标准比例。没有盈利的期间不扣费。"
+   }
+  ],
+  "st_live_value": "新",
+  "st_live": "实盘运行",
+  "st_live_sub": "2025 年末起实盘运行"
+ }
+}

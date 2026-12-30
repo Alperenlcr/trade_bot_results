@@ -7,6 +7,10 @@
     "title": "ExecutorBTC — Executor Trading",
     "description": "ExecutorBTC is a copy-trading bot that mirrors the trades of its algorithmic BTC strategy to your Binance or Bybit account in real time, transparently."
   },
+  "gold": {
+    "title": "ExecutorGOLD — Executor Trading",
+    "description": "ExecutorGOLD is a copy-trading bot that mirrors the trades of its algorithmic gold strategy to your Binance or Bybit account in real time, transparently."
+  },
   "hub": {
     "eyebrow": "Our strategies",
     "title": "Choose your market",
@@ -160,6 +164,10 @@
           "body": "Our trend-following strategy for Bitcoin, available through the copy-trading systems of Binance and Bybit. It trades BTC only, uses 2x leverage in v6 and 3x in v7, and keeps trade frequency low, aiming to catch large moves."
         },
         {
+          "title": "ExecutorGOLD",
+          "body": "Our trend-following strategy for gold, which you can follow through the copy-trading systems of Binance and Bybit. It trades only gold (PAXG/USDT) futures with 3x leverage. It has been running live since late 2025; its published history before that is a backtest."
+        },
+        {
           "title": "ExecutorBIST",
           "body": "Our strategy that selects a basket of Borsa Istanbul stocks at the start of each month. It works on the spot market only and uses no leverage. Monthly membership is opening soon; members will receive the selected stocks by email at the start of each month."
         },
@@ -173,7 +181,7 @@
         },
         {
           "title": "What's next",
-          "body": "ExecutorGOLD, for gold, is next. We keep improving our existing strategies, and strategies for altcoins are also planned."
+          "body": "We keep improving our existing strategies, and strategies for altcoins are also planned."
         }
       ]
     },
@@ -187,7 +195,7 @@
       "sections": [
         {
           "title": "Not investment advice",
-          "body": "Information on this site is for general purposes only and is not investment, financial or tax advice. Every decision to follow ExecutorBTC is yours; seek independent advice if needed."
+          "body": "Information on this site is for general purposes only and is not investment, financial or tax advice. Every decision to follow ExecutorBTC or ExecutorGOLD is yours; seek independent advice if needed."
         },
         {
           "title": "Market risk",
@@ -195,11 +203,11 @@
         },
         {
           "title": "Leverage and liquidation",
-          "body": "Leverage magnifies both gains and losses. A sharp move against an open position can lead to liquidation and loss of the margin. The recommended leverage is 2x for v6 and 3x for v7; higher leverage increases this risk significantly."
+          "body": "Leverage magnifies both gains and losses. A sharp move against an open position can lead to liquidation and loss of the margin. The recommended leverage is 2x for ExecutorBTC v6, 3x for ExecutorBTC v7 and 3x for ExecutorGOLD; higher leverage increases this risk significantly."
         },
         {
           "title": "Strategy risk",
-          "body": "ExecutorBTC is an algorithmic strategy developed and tested on historical data. Market conditions can change, and a strategy that worked in the past may underperform or lose money in the future. Past performance is not a guarantee of future results."
+          "body": "ExecutorBTC and ExecutorGOLD are algorithmic strategies developed and tested on historical data. Market conditions can change, and a strategy that worked in the past may underperform or lose money in the future. Past performance is not a guarantee of future results."
         },
         {
           "title": "Your result may differ",

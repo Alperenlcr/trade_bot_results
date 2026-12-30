@@ -31,10 +31,10 @@ jobs:
         run: node scripts/fetch-bybit-stats.mjs # needs Chrome (preinstalled on ubuntu-latest)
         continue-on-error: true
       - run: |
-          git diff --quiet data/ExecutorBTC/indices data/ExecutorBTC/binance.json data/ExecutorBTC/bybit.json && exit 0
+          git add data/ExecutorBTC/indices data/ExecutorBTC/binance.json data/ExecutorBTC/bybit.json data/ExecutorGOLD/binance.json data/ExecutorGOLD/bybit.json
+          git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
-          git add data/ExecutorBTC/indices data/ExecutorBTC/binance.json data/ExecutorBTC/bybit.json
           git commit -m "Update data: $(date -u +%F)"
           git pull --rebase && git push
       - if: steps.indices.outcome == 'failure' || steps.binance.outcome == 'failure' || steps.bybit.outcome == 'failure'

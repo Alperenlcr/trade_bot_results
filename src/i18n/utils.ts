@@ -27,6 +27,7 @@ export const useTranslations = (lang: Lang) => dictionaries[lang];
 const slugs = {
   home: '',
   btc: 'btc',
+  gold: 'gold',
   bist: 'bist',
   about: 'about',
   blog: 'blog',
@@ -53,7 +54,7 @@ const slugOverrides: Partial<Record<Lang, Partial<Record<RouteKey, string>>>> = 
 export function getPath(route: RouteKey, lang: Lang, version?: string) {
   const slug = slugOverrides[lang]?.[route] ?? slugs[route];
   const prefix = lang === defaultLang ? '' : `/${lang}`;
-  // Arşivlenmiş bot sürümü yalnızca ExecutorBTC sayfasında: /btc/v6/, /tr/btc/v6/ …
+  // Arşivlenmiş bot sürümü yalnızca ExecutorBTC sayfasında (GOLD'da henüz sürüm yok): /btc/v6/, /tr/btc/v6/ …
   if (version && route === 'btc') return `${prefix}/${slug}/${version}/`;
   return `${prefix}/${slug}/`.replace(/\/+$/, '/');
 }

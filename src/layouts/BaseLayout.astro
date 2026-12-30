@@ -38,7 +38,7 @@ const { lang, route, version, ...seo } = Astro.props;
           location.replace(btc + location.search + location.hash);
       </script>
     )}
-    {lang === 'en' && (route === 'home' || route === 'btc' || route === 'bist') && (
+    {lang === 'en' && (route === 'home' || route === 'btc' || route === 'gold' || route === 'bist') && (
       // İngilizce adresin tarayıcı diline göre yönlendirmesi (GitHub Pages'te sunucu kuralı yok, bu yüzden istemcide).
       // Dil menüsünden seçim yapılmışsa (lang çerezi) dokunmaz.
       <script is:inline>

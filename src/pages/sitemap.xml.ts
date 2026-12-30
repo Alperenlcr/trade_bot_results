@@ -32,7 +32,7 @@ export const GET: APIRoute = async () => {
     const alternates = Object.fromEntries(langs.map((l) => [l, getPath(route, l)]));
     return langs.map((lang) => {
       if (route === 'home') return url(getPath(route, lang), alternates, 'daily', '1.0', day(new Date()));
-      if (route === 'btc') return url(getPath(route, lang), alternates, 'daily', '0.9', day(new Date()));
+      if (route === 'btc' || route === 'gold') return url(getPath(route, lang), alternates, 'daily', '0.9', day(new Date()));
       if (route === 'blog') return url(getPath(route, lang), alternates, 'weekly', '0.7', newest(lang) && day(newest(lang)!));
       return url(getPath(route, lang), alternates, 'monthly', '0.5');
     });

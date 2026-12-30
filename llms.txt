@@ -2,7 +2,7 @@
 
 > ExecutorBTC is an algorithmic trend-following trading strategy that trades BTC futures with 2x leverage (v6) / 3x leverage (v7, current), 24/7. This site is its performance dashboard, built from real historical and live trading data (English, Turkish, Arabic, Simplified Chinese).
 
-The home page lists Executor Trading's products: ExecutorBTC (live), ExecutorBIST (Borsa Istanbul, membership waitlist at /bist/) and ExecutorGOLD (coming soon).
+The home page lists Executor Trading's products: ExecutorBTC (live), ExecutorBIST (Borsa Istanbul, membership waitlist at /bist/) and ExecutorGOLD (gold futures, 3x leverage, dashboard at /gold/; its published history is a backtest).
 The ExecutorBTC page is a single-page dashboard, available in four languages:
 English at https://executortrading.com/btc/, Turkish at /tr/btc/, Arabic at /ar/btc/ and Simplified Chinese at /zh/btc/.
 About and legal pages (risk disclosure, privacy, cookies, terms) exist in every language.

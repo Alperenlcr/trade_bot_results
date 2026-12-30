@@ -4,12 +4,13 @@ import { getPath, useTranslations, type Lang } from '../i18n/utils';
 import { parseCsv, parseTs } from './csv';
 import { groupPerf } from './perf';
 import { latestVersion, loadVersions, switchPoints } from './versions';
+import { bots, type Bot, type BotKey } from '../data/products';
 
 // data/ lives at the repo root (untouched — a daily external automation
 // updates data/ExecutorBTC/tables/*.csv and pushes directly to it). Resolved from the
 // cwd, not import.meta.url: Astro 7 bundles this file into dist/.prerender/.
 const ROOT = process.cwd();
-const DATA_DIR = path.join(ROOT, 'data', 'ExecutorBTC');
+const BTC_DIR = path.join(ROOT, 'data', 'ExecutorBTC'); // ortak metinler ve ayarlar da burada
 
 export interface MonthlyRow { m: string; p: number; b: number }
 export interface YearlyRow { y: string; p: number; b: number }
@@ -28,6 +29,7 @@ export interface VersionInfo {
 }
 
 export interface SiteInitialData {
+  bot: Bot;
   version: VersionInfo;
   i18n: Record<string, Record<string, any>>;
   config: Record<string, any>;
@@ -40,23 +42,25 @@ export interface SiteInitialData {
   heroWorst1Y: number | null;
 }
 
-function readCsv(dir: string, name: string): { head: string[]; rows: string[][] } {
-  return parseCsv(readFileSync(path.join(DATA_DIR, dir, name), 'utf-8'));
-}
+const readJson = (file: string): any => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : {});
 
 const DEFAULT_TF = '1y';
 
 // Yalnızca istenen dilin metinleri gömülür (island prop'u 4 dil taşımasın). SSS
 // ve takipçi kartı etiketleri sitenin geri kalanıyla aynı kaynaktan, src/i18n/{lang}.json'dan gelir.
-export function loadSiteData(lang: Lang, versionId?: string): SiteInitialData {
-  const vs = loadVersions();
+export function loadSiteData(lang: Lang, botKey: BotKey, versionId?: string): SiteInitialData {
+  const bot = bots[botKey];
+  const dataDir = path.join(ROOT, 'data', bot.name);
+  const vs = loadVersions(bot.name);
   const latest = latestVersion(vs);
   const cur = vs.find((v) => v.id === versionId) ?? latest;
   const dir = cur.dir;
-  const readCsvV = (name: string) => readCsv(dir, name);
-  const paths = Object.fromEntries(vs.map((v) => [v.id, getPath('btc', lang, v.id === latest.id ? undefined : v.id)]));
+  const readCsvV = (name: string) => parseCsv(readFileSync(path.join(dataDir, dir, name), 'utf-8'));
+  const paths = Object.fromEntries(vs.map((v) => [v.id, getPath(bot.key, lang, v.id === latest.id ? undefined : v.id)]));
   const version: VersionInfo = { current: cur.id, latest: latest.id, dir, isLatest: cur.id === latest.id, leverage: cur.leverage ?? 2, retiredAt: cur.retiredAt, paths, switches: switchPoints(vs) };
-  const dash = JSON.parse(readFileSync(path.join(DATA_DIR, 'i18n.json'), 'utf-8'));
+  // Diğer botlar BTC metinlerini devralır, yalnızca farklı olanları kendi i18n.json'larında tutar.
+  const dash = readJson(path.join(BTC_DIR, 'i18n.json'));
+  const own = botKey === 'btc' ? {} : readJson(path.join(dataDir, 'i18n.json'))[lang];
   const site = useTranslations(lang);
   // {lev} = sürümün kaldıracı, {max} = tavsiye edilen üst sınır (lev+1); metinlerde sürüme göre doldurulur.
   const levVars: Record<string, string> = { lev: String(version.leverage), max: String(version.leverage + 1) };
@@ -66,11 +70,12 @@ export function loadSiteData(lang: Lang, versionId?: string): SiteInitialData {
   const i18n = { [lang]: fillLev({
     ...dash[lang], faq: site.faq.items,
     stat_portfolio: site.hero.stats.portfolio, stat_followers: site.hero.stats.followers,
+    ...own,
   }) };
-  const config = JSON.parse(readFileSync(path.join(DATA_DIR, 'config.json'), 'utf-8'));
+  const config = { ...readJson(path.join(BTC_DIR, 'config.json')), ...readJson(path.join(dataDir, 'config.json')) };
   // Binance + Bybit AUM ve takipçi sayısı toplamı (scripts/fetch-{binance,bybit}-stats.mjs);
   // hiçbir dosya yoksa takipçi kartı gizlenir.
-  const exchangeStats = ['binance.json', 'bybit.json'].map((f) => path.join(DATA_DIR, f)).filter(existsSync)
+  const exchangeStats = ['binance.json', 'bybit.json'].map((f) => path.join(dataDir, f)).filter(existsSync)
     .map((f) => JSON.parse(readFileSync(f, 'utf-8')) as { portfolioUsd: number; followers: number });
   if (exchangeStats.length) config.followerStats = {
     portfolioUsd: exchangeStats.reduce((sum, x) => sum + x.portfolioUsd, 0),
@@ -93,5 +98,5 @@ export function loadSiteData(lang: Lang, versionId?: string): SiteInitialData {
   // Hero'daki yıllık getiri / en kötü 1 yıl da SSR'da hazır olsun (JS'siz ziyaretçi ve arama motorları '···' görmesin).
   const { annual: heroAnnual, worst1Y: heroWorst1Y } = groupPerf(readCsvV('performance.csv'));
 
-  return { version, i18n, config, monthly, yearly, trades, defaultTf: DEFAULT_TF, allEnds, heroAnnual, heroWorst1Y };
+  return { bot, version, i18n, config, monthly, yearly, trades, defaultTf: DEFAULT_TF, allEnds, heroAnnual, heroWorst1Y };
 }

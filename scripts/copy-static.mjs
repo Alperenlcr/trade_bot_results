@@ -30,9 +30,11 @@ copy('llms.txt');
 // Large / lazily-fetched tables that are NOT embedded at build time — kept
 // as static files so the client fetches them at runtime exactly like today.
 const LAZY_TABLES = ['3m.csv', '6m.csv', '1y.csv', '3y.csv', '5y.csv', 'all.csv', 'performance.csv', 'daily.csv'];
-// Her bot sürümünün klasörü (data/ExecutorBTC/config.json › versions): güncel = tables, arşivler = tables_v6 …
-const cfg = JSON.parse(readFileSync(path.join(ROOT, 'data', 'ExecutorBTC', 'config.json'), 'utf-8'));
-const dirs = new Set([...(cfg.versions ?? []).map((v) => v.dir), 'tables']);
-for (const dir of dirs) for (const f of LAZY_TABLES) copy(path.join('data', 'ExecutorBTC', dir, f));
+// Her bot sürümünün klasörü (data/<bot>/config.json › versions): güncel = tables, arşivler = tables_v6 …
+for (const bot of ['ExecutorBTC', 'ExecutorGOLD']) {
+  const cfg = JSON.parse(readFileSync(path.join(ROOT, 'data', bot, 'config.json'), 'utf-8'));
+  const dirs = new Set([...(cfg.versions ?? []).map((v) => v.dir), 'tables']);
+  for (const dir of dirs) for (const f of LAZY_TABLES) copy(path.join('data', bot, dir, f));
+}
 copy(path.join('data', 'ExecutorBTC', 'indices', 'daily.csv')); // chart index lines (older history)
 copy(path.join('data', 'ExecutorBTC', 'indices', 'hourly.csv')); // chart index lines, last 2 years

@@ -2,7 +2,7 @@
 // Tüm dillerdeki tüm sayfalar src/i18n/utils.ts slug tablosundan, blog yazıları src/content/blog'dan üretilir.
 import HubPage from '../components/HubPage.astro';
 import BistPage from '../components/BistPage.astro';
-import BtcPage from '../components/BtcPage.astro';
+import BotPage from '../components/BotPage.astro';
 import ContentPage from '../components/ContentPage.astro';
 import BlogIndex from '../components/BlogIndex.astro';
 import BlogPost from '../components/BlogPost.astro';
@@ -29,7 +29,7 @@ const { lang, route, post, posts, version } = Astro.props as { lang: Lang; route
 ---
 {post ? <BlogPost post={post} posts={posts} />
   : route === 'home' ? <HubPage lang={lang} />
-  : route === 'btc' ? <BtcPage lang={lang} version={version} />
+  : route === 'btc' || route === 'gold' ? <BotPage lang={lang} bot={route} version={version} />
   : route === 'bist' ? <BistPage lang={lang} />
   : route === 'blog' ? <BlogIndex lang={lang} posts={posts} />
   : <ContentPage lang={lang} route={route!} />}

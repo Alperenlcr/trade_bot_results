@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import LangSwitcher from './LangSwitcher.astro';
+import { isBot } from '../data/products';
 import dash from '../../data/ExecutorBTC/i18n.json';
 import { getPath, useTranslations, type Lang, type RouteKey } from '../i18n/utils';
 
@@ -8,14 +9,14 @@ interface Props { lang: Lang; route?: RouteKey; alternates?: Partial<Record<Lang
 const { lang, route = 'home', alternates, version } = Astro.props;
 const t = useTranslations(lang);
 const d = dash[lang];
-const btcSections = [
+const dashSections = [
   ['performance', d.nav_perf], ['calculator', d.nav_calc], ['strategy', d.nav_strategy],
   ['trades', d.nav_trades], ['analysis', d.nav_analysis], ['faq', d.nav_faq], ['guide', d.nav_guide],
 ];
-// Bölüm menüsü ürün sayfalarında (BTC, BIST). İletişim formu BTC ve BIST sayfalarında yerinde açılır.
-const isBtc = Astro.props.route === 'btc'; // 404'te route yok
+// Bölüm menüsü ürün sayfalarında (BTC, GOLD, BIST). İletişim formu bu sayfalarda yerinde açılır.
+const isDash = isBot(Astro.props.route); // 404'te route yok
 const isBist = Astro.props.route === 'bist';
-const sections = isBtc ? btcSections
+const sections = isDash ? dashSections
   : isBist ? [['performance', d.nav_perf], ['system', t.bist.howEyebrow]]
   : [];
 ---
@@ -31,7 +32,7 @@ const sections = isBtc ? btcSections
       <a href={getPath('blog', lang)} class="hidden py-1 text-text-soft hover:text-text sm:inline-block">{t.nav.blog}</a>
       <a href={getPath('about', lang)} class="hidden py-1 text-text-soft hover:text-text sm:inline-block">{t.nav.about}</a>
       <LangSwitcher lang={lang} route={route} alternates={alternates} version={version} />
-      <a href={`${isBtc || isBist ? '' : getPath('btc', lang)}#contact`} class="whitespace-nowrap rounded-m bg-accent px-3 py-2 font-semibold text-on-accent sm:px-4">{t.nav.cta}</a>
+      <a href={`${isDash || isBist ? '' : getPath('btc', lang)}#contact`} class="whitespace-nowrap rounded-m bg-accent px-3 py-2 font-semibold text-on-accent sm:px-4">{t.nav.cta}</a>
     </div>
   </nav>
 </header>

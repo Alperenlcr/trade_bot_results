@@ -7,7 +7,7 @@ import { exchanges } from '../data/exchanges';
 import { parseCsv, parseTs } from '../lib/csv';
 import { groupPerf } from '../lib/perf';
 
-// data/ExecutorBTC/indices/daily.csv sütunları (scripts/fetch-indices.mjs üretir). Renkler global.css › .app.
+// data/ExecutorBTC/indices/daily.csv (iki bot da buradan okur) sütunları (scripts/fetch-indices.mjs üretir). Renkler global.css › .app.
 const INDICES = [
   { key: 'spx', label: 'S&P 500', color: '--spx' },
   { key: 'ndx', label: 'Nasdaq-100', color: '--ndx' },
@@ -121,6 +121,7 @@ export default class App extends React.Component<Props, State> {
   get i18n() { return this.props.initialData.i18n; }
   get ver() { return this.props.initialData.version; }
   get cfg() { return this.props.initialData.config; }
+  get bot() { return this.props.initialData.bot; }
   get t(): any { return (this.i18n && this.i18n[this.lang]) || {}; }
 
   async componentDidMount() {
@@ -186,7 +187,7 @@ export default class App extends React.Component<Props, State> {
     requestAnimationFrame(tick);
   }
 
-  async fetchCsv(name: string, dir = `/data/ExecutorBTC/${this.ver.dir}/`): Promise<{ head: string[]; rows: string[][] }> {
+  async fetchCsv(name: string, dir = `/data/${this.bot.name}/${this.ver.dir}/`): Promise<{ head: string[]; rows: string[][] }> {
     const r = await fetch(dir + name);
     if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`); // yoksa 404 sayfası CSV diye okunurdu
     return parseCsv(await r.text());
@@ -448,9 +449,9 @@ export default class App extends React.Component<Props, State> {
         dirColor: isLong ? 'var(--pos)' : 'var(--neg)',
         dirBg: isLong ? 'color-mix(in srgb,var(--pos) 14%,transparent)' : 'color-mix(in srgb,var(--neg) 14%,transparent)',
         start: this.fmtDate(parseTs(x.start)),
-        entry: '$' + this.fmtNum(x.entry, 0),
+        entry: '$' + this.fmtNum(x.entry, this.bot.priceDecimals),
         end: open ? this.t.t_open : this.fmtDate(parseTs(x.end)),
-        exit: open ? '-' : ('$' + this.fmtNum(x.exit, 0)),
+        exit: open ? '-' : ('$' + this.fmtNum(x.exit, this.bot.priceDecimals)),
         dur: x.dur + this.t.t_days,
         pnl: open ? '-' : this.fmtPct(x.pnl, 1), pnlColor,
         sw,
@@ -712,7 +713,7 @@ export default class App extends React.Component<Props, State> {
   drawTooltip(ctx: CanvasRenderingContext2D, x: number, d: SeriesPoint, c: Record<string, string>, W: number, padT: number, t0: number) {
     const lines = [this.fmtDate(d.t), this.t.legend_portfolio + ': ' + this.fmtPct(d.p, 1)];
     const colors = [c.mute, c.accent];
-    if (this.state.showBtc) { lines.push('BTC: ' + this.fmtPct(d.b, 1)); colors.push(c.btc); }
+    if (this.state.showBtc) { lines.push(this.t.compare_btc + ': ' + this.fmtPct(d.b, 1)); colors.push(c.btc); }
     for (const x0 of this.activeIdx()) { lines.push(x0.label + ': ' + this.fmtPct(this.idxRet(x0.i, d.t, t0), 1)); colors.push(c[x0.key]); }
     ctx.font = "11px 'Space Mono', monospace";
     let w = 0; lines.forEach((l) => w = Math.max(w, ctx.measureText(l).width));
@@ -825,11 +826,12 @@ export default class App extends React.Component<Props, State> {
     const t = this.t;
     const hb = this.heroBasic;
     const yrTxt = t.yr;
-    const liveYears = Math.max(1, new Date(this.allEnds[1].t).getUTCFullYear() - 2025); // son veri noktası: SSR ile aynı
+    const since = this.bot.liveSince;
+    const liveYears = since && Math.max(1, new Date(this.allEnds[1].t).getUTCFullYear() - since); // son veri noktası: SSR ile aynı
     const heroStats = hb ? [
       { value: this.heroAnnual != null ? this.fmtPct(this.heroAnnual, 0) : '···', label: t.st_annual, sub: t.st_annual_sub, color: 'var(--pos)' },
       { value: this.heroWorst1Y != null ? this.fmtPct(this.heroWorst1Y, 1) : '···', label: t.st_worst, sub: t.st_worst_sub, color: 'var(--accent)' },
-      { value: liveYears + '+' + yrTxt, label: t.st_live, sub: t.st_live_sub, color: 'var(--text)' },
+      { value: t.st_live_value ?? liveYears + '+' + yrTxt, label: t.st_live, sub: t.st_live_sub, color: 'var(--text)' }, // yeni bot: yıl yerine st_live_value
       { value: Math.floor(hb.years) + yrTxt, label: t.st_track, sub: hb.tradeCount + ' ' + t.st_track_sub, color: 'var(--text)' },
     ] : [0, 1, 2, 3].map(() => ({ value: '···', label: '', sub: '', color: 'var(--text-mute)' }));
     // data/ExecutorBTC/binance.json + data/ExecutorBTC/bybit.json toplamı (günlük action); dosyalar yoksa kart hiç gösterilmez.
@@ -945,7 +947,7 @@ export default class App extends React.Component<Props, State> {
                     </div>
                     <div style={sx(`text-align:end`)}>
                       <div style={sx(`font-family:var(--font-display);font-weight:600;font-size:20px;color:${selColor}`)}>{selReturn}</div>
-                      {this.state.showBtc && <div style={sx(`font-size:11px;color:var(--btc);font-family:var(--font-display)`)}>BTC {selBtc}</div>}
+                      {this.state.showBtc && <div style={sx(`font-size:11px;color:var(--btc);font-family:var(--font-display)`)}>{t.compare_btc} {selBtc}</div>}
                       {selIdx.map((x) => <div key={x.key} style={sx(`font-size:11px;color:var(${x.color});font-family:var(--font-display)`)}>{x.label} {x.v}</div>)}
                     </div>
                     <button onClick={this.clearSelection} className="icon-btn" style={sx(`width:26px;height:26px;background:var(--bg-elev);font-size:14px`)}>✕</button>
@@ -969,7 +971,7 @@ export default class App extends React.Component<Props, State> {
               <div style={sx(`display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap`)}>
                 <div className="seg">
                   <button onClick={this.setMetricPortfolio} className={`seg-btn met${this.state.metric === 'portfolio' ? ' on' : ''}`}>{t.legend_portfolio}</button>
-                  <button onClick={this.setMetricBtc} className={`seg-btn met${this.state.metric === 'btc' ? ' on' : ''}`}>BTC</button>
+                  <button onClick={this.setMetricBtc} className={`seg-btn met${this.state.metric === 'btc' ? ' on' : ''}`}>{t.compare_btc}</button>
                 </div>
                 <span style={sx(`font-size:12px;color:var(--text-mute);margin-inline-start:auto`)}>{t.monthly_hint}</span>
               </div>
@@ -1286,8 +1288,9 @@ export default class App extends React.Component<Props, State> {
     const t = this.t;
     const l = this.lang;
     const videos = [
-      l === 'tr' ? 'Binance-hazirlik-tr' : `Binance-preparation-${l}`,
-      `ExecutorBTC-Binance-guide-${l}`,
+      this.bot.key === 'btc' && l === 'tr' ? 'Binance-hazirlik-tr' : `${this.bot.prepVideo}-${l}`,
+      `${this.bot.name}-Binance-guide-${l}`,
+      `${this.bot.name}-Bybit-guide-${l}`,
     ].map((n) => `/assets/guide/${n}`);
     return (
       <section id="guide" className="sec">
@@ -1305,16 +1308,18 @@ export default class App extends React.Component<Props, State> {
         </div>
         <div style={sx(`margin-top:22px`)}>{this.props.how}</div>
 
-        <button onClick={this.openRefModal} className="lift" style={sx(`display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:30px;padding:24px 26px;border-radius:6px;border:1px solid var(--border);background:color-mix(in srgb,var(--accent) 7%,var(--surface));box-shadow:var(--shadow);cursor:pointer;width:100%;text-align:start`)}>
-          <span style={sx(`flex:none;width:54px;height:54px;border-radius:6px;background:color-mix(in srgb,var(--accent) 20%,transparent);display:grid;place-items:center;color:var(--accent)`)}>
-            <PeopleIcon size={28} />
-          </span>
-          <div style={sx(`flex:1;min-width:220px`)}>
-            <div style={sx(`font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:-.3px;color:var(--text);margin-bottom:5px`)}>{t.ref_title}</div>
-            <div style={sx(`font-size:14px;color:var(--text-dim);line-height:1.55`)}>{t.ref_body}</div>
-          </div>
-          <span style={sx(`flex:none;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 22px;border-radius:6px;background:var(--accent);color:var(--accent-contrast);font-weight:600;font-size:15px`)}>{t.ref_btn} →</span>
-        </button>
+        {this.bot.referral && (
+          <button onClick={this.openRefModal} className="lift" style={sx(`display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:30px;padding:24px 26px;border-radius:6px;border:1px solid var(--border);background:color-mix(in srgb,var(--accent) 7%,var(--surface));box-shadow:var(--shadow);cursor:pointer;width:100%;text-align:start`)}>
+            <span style={sx(`flex:none;width:54px;height:54px;border-radius:6px;background:color-mix(in srgb,var(--accent) 20%,transparent);display:grid;place-items:center;color:var(--accent)`)}>
+              <PeopleIcon size={28} />
+            </span>
+            <div style={sx(`flex:1;min-width:220px`)}>
+              <div style={sx(`font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:-.3px;color:var(--text);margin-bottom:5px`)}>{t.ref_title}</div>
+              <div style={sx(`font-size:14px;color:var(--text-dim);line-height:1.55`)}>{t.ref_body}</div>
+            </div>
+            <span style={sx(`flex:none;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 22px;border-radius:6px;background:var(--accent);color:var(--accent-contrast);font-weight:600;font-size:15px`)}>{t.ref_btn} →</span>
+          </button>
+        )}
       </section>
     );
   }
@@ -1337,7 +1342,7 @@ export default class App extends React.Component<Props, State> {
               </div>
             </div>
             <div style={sx(`padding:clamp(28px,4vw,46px);display:flex;flex-direction:column;gap:12px;justify-content:center;border-inline-start:1px solid var(--border)`)}>
-              {exchanges.map((ex) => (
+              {exchanges(this.bot.key).map((ex) => (
                 <a key={ex.name} href={ex.url} target="_blank" rel="sponsored noopener" className="lift" style={sx(`display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:6px;background:var(--accent);color:var(--accent-contrast);text-decoration:none;font-weight:600;font-size:15px`)}>
                   <img src={ex.logo} alt="" style={sx(`width:34px;height:34px;border-radius:4px;object-fit:cover;flex:none`)} />
                   <span style={sx(`flex:1`)}>{ex.name + ' ' + t.cta_portfolio}</span>
