@@ -9,7 +9,7 @@
   "legend_btc": "Gold (Buy & Hold)",
   "calc_btc": "Gold buy & hold",
   "trades_sub": "Every position of the strategy, backtest and live - nothing hidden. Filter by date range for your own review.",
-  "an_btc": "Gold, same period",
+  "an_btc": "Gold same period",
   "str_title": "How ExecutorGOLD works",
   "strategy": [
    {
@@ -26,7 +26,7 @@
    },
    {
     "t": "Honest about risk",
-    "b": "No strategy is risk-free. The history includes a drawdown of roughly 40%; past performance does not guarantee future results. Only trade with capital you can afford to risk."
+    "b": "No strategy is risk-free. The history includes drawdowns of more than 30%; past performance does not guarantee future results. Only trade with capital you can afford to risk."
    }
   ],
   "cta_title": "Diversify your portfolio with ExecutorGOLD",
@@ -41,7 +41,7 @@
    },
    {
     "q": "What are the risks?",
-    "a": "The strategy was developed on historical data and has been running live since late 2025. The published results combine a backtest, which is a simulation, with the live period; they exclude commissions and funding fees. The history includes a drawdown of roughly 40%. Market dynamics can change."
+    "a": "The strategy was developed on historical data and has been running live since late 2025. The published results combine a backtest, which is a simulation, with the live period; they exclude commissions and funding fees. The history includes drawdowns of more than 30%. Market dynamics can change."
    },
    {
     "q": "Is my money safe?",
@@ -74,7 +74,7 @@
   "legend_btc": "Altın (Al-Tut)",
   "calc_btc": "Altın al-tut",
   "trades_sub": "Stratejinin backtest ve canlıdaki her pozisyonu - gizlenen hiçbir şey yok. Özel inceleme için tarih aralığı seçin.",
-  "an_btc": "Aynı dönemde altın",
+  "an_btc": "Altın getirisi",
   "str_title": "ExecutorGOLD nasıl çalışır?",
   "strategy": [
    {
@@ -91,7 +91,7 @@
    },
    {
     "t": "Dürüst risk",
-    "b": "Hiçbir strateji risksiz değildir. Geçmişte yaklaşık %40'lık bir düşüş dönemi vardır; geçmiş performans geleceği garanti etmez. Yalnızca risk alabileceğiniz sermaye ile işlem yapın."
+    "b": "Hiçbir strateji risksiz değildir. Geçmişte %30'u aşan düşüş dönemleri vardır; geçmiş performans geleceği garanti etmez. Yalnızca risk alabileceğiniz sermaye ile işlem yapın."
    }
   ],
   "cta_title": "ExecutorGOLD ile portföyünüzü çeşitlendirin",
@@ -106,7 +106,7 @@
    },
    {
     "q": "Riski nedir?",
-    "a": "Strateji geçmiş veriyle geliştirildi ve 2025 sonlarından beri canlıda çalışıyor. Yayınlanan sonuçlar, bir simülasyon olan backtest ile canlı dönemi birlikte içerir; komisyon ve funding ücretleri dahil değildir. Geçmişte yaklaşık %40'lık bir düşüş dönemi vardır. Piyasa dinamikleri değişebilir."
+    "a": "Strateji geçmiş veriyle geliştirildi ve 2025 sonlarından beri canlıda çalışıyor. Yayınlanan sonuçlar, bir simülasyon olan backtest ile canlı dönemi birlikte içerir; komisyon ve funding ücretleri dahil değildir. Geçmişte %30'u aşan düşüş dönemleri vardır. Piyasa dinamikleri değişebilir."
    },
    {
     "q": "Param güvende mi?",
@@ -156,7 +156,7 @@
    },
    {
     "t": "صراحة بشأن المخاطر",
-    "b": "لا توجد استراتيجية بلا مخاطر. يتضمن السجل تراجعاً يقارب 40%، والأداء السابق لا يضمن النتائج المستقبلية. تداوَل فقط برأس مال تتحمل خسارته."
+    "b": "لا توجد استراتيجية بلا مخاطر. يتضمن السجل تراجعات تتجاوز 30%، والأداء السابق لا يضمن النتائج المستقبلية. تداوَل فقط برأس مال تتحمل خسارته."
    }
   ],
   "cta_title": "نوّع محفظتك مع ExecutorGOLD",
@@ -171,7 +171,7 @@
    },
    {
     "q": "ما المخاطر؟",
-    "a": "طُوّرت الاستراتيجية على بيانات تاريخية وتعمل مباشرةً منذ أواخر 2025. تجمع النتائج المنشورة بين اختبار رجعي، وهو محاكاة، والفترة المباشرة، ولا تشمل العمولات ولا رسوم التمويل. يتضمن السجل تراجعاً يقارب 40%. قد تتغير ديناميكيات السوق."
+    "a": "طُوّرت الاستراتيجية على بيانات تاريخية وتعمل مباشرةً منذ أواخر 2025. تجمع النتائج المنشورة بين اختبار رجعي، وهو محاكاة، والفترة المباشرة، ولا تشمل العمولات ولا رسوم التمويل. يتضمن السجل تراجعات تتجاوز 30%. قد تتغير ديناميكيات السوق."
    },
    {
     "q": "هل أموالي آمنة؟",
@@ -221,7 +221,7 @@
    },
    {
     "t": "坦诚面对风险",
-    "b": "没有任何策略是无风险的。历史中曾出现约 40% 的回撤；过往业绩不代表未来表现。请只用您能承受损失的资金交易。"
+    "b": "没有任何策略是无风险的。历史上曾出现超过 30% 的回撤；过往业绩不代表未来表现。请只用您能承受损失的资金交易。"
    }
   ],
   "cta_title": "用 ExecutorGOLD 分散您的投资组合",
@@ -236,7 +236,7 @@
    },
    {
     "q": "有哪些风险？",
-    "a": "该策略基于历史数据开发，自 2025 年末起实盘运行。公开结果包含回测（即模拟）和实盘阶段，且不含手续费和资金费率。历史中曾出现约 40% 的回撤。市场状况可能变化。"
+    "a": "该策略基于历史数据开发，自 2025 年末起实盘运行。公开结果包含回测（即模拟）和实盘阶段，且不含手续费和资金费率。历史上曾出现超过 30% 的回撤。市场状况可能变化。"
    },
    {
     "q": "我的资金安全吗？",
