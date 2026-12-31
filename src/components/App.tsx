@@ -830,7 +830,7 @@ export default class App extends React.Component<Props, State> {
     const liveYears = since && Math.max(1, new Date(this.allEnds[1].t).getUTCFullYear() - since); // son veri noktası: SSR ile aynı
     const heroStats = hb ? [
       { value: this.heroAnnual != null ? this.fmtPct(this.heroAnnual, 0) : '···', label: t.st_annual, sub: t.st_annual_sub, color: 'var(--pos)' },
-      { value: this.heroWorst1Y != null ? this.fmtPct(this.heroWorst1Y, 1) : '···', label: t.st_worst, sub: t.st_worst_sub, color: 'var(--accent)' },
+      { value: this.heroWorst1Y != null ? this.fmtPct(this.heroWorst1Y, 1) : '···', label: t.st_worst, sub: (this.heroWorst1Y ?? 0) < 0 ? t.st_worst_sub_neg : t.st_worst_sub, color: 'var(--accent)' },
       { value: t.st_live_value ?? liveYears + '+' + yrTxt, label: t.st_live, sub: t.st_live_sub, color: 'var(--text)' }, // yeni bot: yıl yerine st_live_value
       { value: Math.floor(hb.years) + yrTxt, label: t.st_track, sub: hb.tradeCount + ' ' + t.st_track_sub, color: 'var(--text)' },
     ] : [0, 1, 2, 3].map(() => ({ value: '···', label: '', sub: '', color: 'var(--text-mute)' }));
